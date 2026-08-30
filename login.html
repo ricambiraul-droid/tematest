@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ============================================================
+   VIN TEST AUTO — core stylesheet
+   Tokens: dashboard-neon on asphalt. Green telemetry accent,
+   taillight-red for alerts, Orbitron for the dash-readout
+   headings, Manrope for body copy.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#07080a;
+  --bg-alt:#0c0e10;
+  --panel:#111413;
+  --panel-2:#161a18;
+  --border:rgba(57,255,140,.16);
+  --border-strong:rgba(57,255,140,.4);
+  --text:#eef4ef;
+  --text-muted:#8fa096;
+  --accent:#39ff8a;
+  --accent-dim:#1f9d54;
+  --accent-2:#ff3b3b;
+  --accent-2-dim:#a01f1f;
+  --amber:#ffb020;
+  --glow: 0 0 10px rgba(57,255,140,.55), 0 0 28px rgba(57,255,140,.22);
+  --glow-red: 0 0 10px rgba(255,59,59,.6), 0 0 28px rgba(255,59,59,.25);
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow-panel: 0 20px 60px -25px rgba(0,0,0,.7);
+  --maxw:1280px;
+  color-scheme: dark;
+
+  /* hero illustration tokens */
+  --sky-top:#0a0c14;
+  --sky-mid:#2b1f2e;
+  --sky-horizon:#ff8a4c;
+  --mountain-1:#1a1f22;
+  --mountain-2:#11141a;
+  --road:#15171a;
+  --road-line:#4a5049;
+  --fog:#ffffff;
+  --car-body:#141517;
+  --car-body-2:#2c2e31;
+}
+
+[data-theme="light"]{
+  --bg:#eef2ee;
+  --bg-alt:#e5ebe5;
+  --panel:#ffffff;
+  --panel-2:#f3f6f2;
+  --border:rgba(16,110,60,.18);
+  --border-strong:rgba(16,110,60,.45);
+  --text:#0e1712;
+  --text-muted:#4d5a51;
+  --accent:#0f9d4d;
+  --accent-dim:#0b7a3c;
+  --accent-2:#d81f1f;
+  --accent-2-dim:#a11414;
+  --amber:#a86400;
+  --glow: 0 0 10px rgba(15,157,77,.35), 0 0 26px rgba(15,157,77,.15);
+  --glow-red: 0 0 10px rgba(216,31,31,.35), 0 0 26px rgba(216,31,31,.15);
+  --shadow-panel: 0 20px 50px -30px rgba(20,30,20,.35);
+  color-scheme: light;
+
+  --sky-top:#bfdcf3;
+  --sky-mid:#e9f3fb;
+  --sky-horizon:#ffffff;
+  --mountain-1:#8ca6ba;
+  --mountain-2:#b9d0e0;
+  --road:#767b7e;
+  --road-line:#ffffff;
+  --fog:#ffffff;
+  --car-body:#f4f6f4;
+  --car-body-2:#c9d1cc;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+/* Safety default: any icon SVG (class="icon") gets a sane fixed size unless
+   a more specific rule overrides it — prevents unconstrained SVGs from
+   inflating to their browser-default intrinsic size inside flex containers. */
+.icon{width:20px; height:20px; flex:none; display:inline-block; vertical-align:middle}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  transition:background-color .35s ease, color .35s ease;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-dash{font-family:'Orbitron',sans-serif; letter-spacing:.01em; margin:0}
+p{margin:0}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+ul{margin:0; padding:0; list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+@media (max-width:720px){.wrap{padding:0 18px}}
+
+.eyebrow{
+  font-family:'Orbitron',sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent); display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:var(--glow)}
+
+/* ---------------- Header ---------------- */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.site-header .wrap{display:flex; align-items:center; justify-content:space-between; height:76px; gap:24px}
+.brand{display:flex; align-items:center; gap:11px; font-family:'Orbitron',sans-serif; font-weight:800; font-size:19px; white-space:nowrap}
+.brand-icon{width:46px; height:auto; flex:none; overflow:visible}
+.brand-icon path{fill:none; stroke:var(--accent); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent))}
+.brand-text{display:flex; flex-direction:column; line-height:1.02}
+.brand-title{display:block}
+.brand-title b{color:var(--accent)}
+.brand small{display:block; font-size:9px; letter-spacing:.18em; color:var(--text-muted); font-family:'Manrope',sans-serif; font-weight:700; margin-top:2px}
+
+.nav-main{display:flex; align-items:center; gap:6px}
+.nav-main a{
+  font-size:13.5px; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
+  padding:10px 14px; border-radius:8px; color:var(--text-muted); border:1px solid transparent; transition:.2s;
+}
+.nav-main a:hover, .nav-main a.active{
+  color:var(--accent); border-color:var(--border-strong); box-shadow:var(--glow); background:color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.head-actions{display:flex; align-items:center; gap:14px}
+.sound-toggle{
+  display:flex; align-items:center; gap:9px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); font-weight:700;
+}
+.sound-toggle .sound-icon{display:none; width:15px; height:15px; color:var(--accent)}
+.switch{position:relative; width:44px; height:24px; border-radius:20px; background:var(--panel-2); border:1px solid var(--border); cursor:pointer; transition:.25s}
+.switch::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--text-muted); transition:.25s}
+.switch.on{border-color:var(--border-strong); background:color-mix(in srgb, var(--accent) 22%, var(--panel-2))}
+.switch.on::after{transform:translateX(20px); background:var(--accent); box-shadow:var(--glow)}
+
+.theme-toggle{
+  display:flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:20px; padding:4px; background:var(--panel-2);
+}
+.theme-toggle button{
+  border:none; background:transparent; color:var(--text-muted); font-size:11px; font-weight:800; letter-spacing:.08em;
+  padding:6px 12px; border-radius:16px; cursor:pointer; transition:.2s;
+}
+.theme-toggle button.active{background:var(--accent); color:#031406; box-shadow:var(--glow)}
+
+.burger{display:none; width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); align-items:center; justify-content:center; cursor:pointer}
+@media (max-width:1180px){
+  .nav-main{display:none}
+  .burger{display:flex}
+}
+@media (max-width:700px){
+  .head-actions{gap:8px}
+  .header-theme-toggle{display:none}
+  .sound-toggle .sound-label-text, .sound-toggle [data-sound-label]{display:none}
+  .sound-toggle .sound-icon{display:block}
+  .sound-toggle{gap:6px}
+}
+@media (max-width:380px){
+  .brand small{display:none}
+}
+
+/* ---------------- Buttons (neon hover) ---------------- */
+.btn{
+  --btn-c: var(--accent);
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:'Orbitron',sans-serif; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+  padding:14px 22px; border-radius:10px; cursor:pointer; border:1px solid var(--btn-c);
+  background:transparent; color:var(--btn-c); transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  white-space:nowrap;
+}
+.btn:hover, .btn:focus-visible{
+  box-shadow: 0 0 0 1px var(--btn-c), 0 0 16px color-mix(in srgb, var(--btn-c) 70%, transparent), 0 0 40px color-mix(in srgb, var(--btn-c) 40%, transparent);
+  transform:translateY(-1px);
+}
+.btn svg{width:16px; height:16px; flex:none}
+.btn-solid{background:var(--btn-c); color:#03170a}
+.btn-solid:hover{background:var(--btn-c)}
+.btn-red{--btn-c:var(--accent-2)}
+.btn-ghost{--btn-c: var(--text-muted); color:var(--text)}
+.btn-ghost:hover{--btn-c: var(--text)}
+.btn-sm{padding:9px 14px; font-size:11px}
+.btn-block{width:100%}
+
+/* ---------------- Buttons grid (dash actions like reference) ---------------- */
+.action-grid{display:grid; grid-template-columns:repeat(8,1fr); gap:10px; margin-top:22px}
+@media (max-width:1080px){.action-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.action-grid{grid-template-columns:repeat(3,1fr)}}
+.action-tile{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 6px;
+  display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; cursor:pointer;
+  transition:.2s; color:var(--text-muted);
+}
+.action-tile svg{width:22px; height:22px; stroke:currentColor}
+.action-tile span{font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase}
+.action-tile:hover{border-color:var(--border-strong); color:var(--accent); box-shadow:var(--glow); transform:translateY(-2px)}
+
+/* ---------------- Hero ---------------- */
+.hero{position:relative; padding:36px 0 60px}
+.hero h1{font-size:clamp(30px,4.6vw,52px); line-height:1.04; font-weight:800}
+.hero h1 .accent{color:var(--accent); text-shadow:0 0 30px color-mix(in srgb, var(--accent) 60%, transparent)}
+.hero .lead{margin-top:10px; font-family:'Orbitron',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase}
+
+.vin-form{
+  margin-top:24px; display:flex; gap:10px; max-width:520px; background:var(--panel); border:1px solid var(--border);
+  padding:8px; border-radius:12px; box-shadow:var(--shadow-panel);
+}
+.vin-form input{
+  flex:1; background:transparent; border:none; color:var(--text); font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:.08em;
+  padding:11px 13px; text-transform:uppercase; min-width:0;
+}
+.vin-form input::placeholder{color:var(--text-muted); font-family:'Manrope',sans-serif; text-transform:none; letter-spacing:0}
+.vin-form input:focus{outline:none}
+.vin-form .btn{padding:11px 18px}
+@media (max-width:520px){
+  .vin-form{flex-direction:column; align-items:stretch}
+  .vin-form .btn{width:100%}
+}
+
+.trust-row{display:flex; gap:26px; margin-top:24px; flex-wrap:wrap}
+.trust-item{display:flex; gap:9px; align-items:flex-start; max-width:170px}
+.trust-item .ic{width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:color-mix(in srgb, var(--panel) 60%, transparent); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; color:var(--accent); flex:none}
+.trust-item .ic svg{width:15px; height:15px}
+.trust-item b{display:block; font-size:12.5px; font-family:'Orbitron',sans-serif}
+.trust-item span{font-size:11.5px; color:var(--text-muted)}
+
+/* -------- Hero frame: illustrated scene + lower control strip -------- */
+.hero-frame{
+  margin-top:32px; border:1px solid var(--border); border-radius:22px; overflow:hidden;
+  box-shadow:var(--shadow-panel); background:var(--panel);
+}
+.hero-photo{position:relative; min-height:460px}
+.hero-photo .scene-bg{position:absolute; inset:0; z-index:0; overflow:hidden}
+.hero-photo .scene-bg svg{width:100%; height:100%; display:block}
+.hero-photo .scene-bg img{width:100%; height:100%; object-fit:cover}
+.scene-photo{display:none}
+[data-theme="dark"] .scene-photo.theme-dark{display:block}
+[data-theme="light"] .scene-photo.theme-light{display:block}
+.photo-credit{position:absolute; right:12px; bottom:10px; z-index:2; font-size:9.5px; letter-spacing:.03em; color:rgba(255,255,255,.6); text-shadow:0 1px 3px rgba(0,0,0,.6)}
+[data-theme="light"] .photo-credit{color:rgba(255,255,255,.85)}
+.hero-photo::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(100deg, var(--panel) 0%, color-mix(in srgb, var(--panel) 72%, transparent) 32%, color-mix(in srgb, var(--panel) 18%, transparent) 56%, transparent 74%);
+}
+.hero-copy{position:relative; z-index:2; padding:46px 44px; max-width:600px}
+@media (max-width:860px){.hero-photo{min-height:400px} .hero-copy{padding:30px 24px}}
+@media (max-width:560px){.hero-photo{min-height:340px} .hero-copy{padding:24px 18px}}
+
+.hero-lower{position:relative; padding:26px 44px 32px; border-top:1px solid var(--border)}
+@media (max-width:860px){.hero-lower{padding:22px 24px}}
+@media (max-width:560px){.hero-lower{padding:18px}}
+
+/* Plate + taillight strip (simplified: two glowing streaks flanking the plate) */
+.plate-strip{
+  position:relative; display:flex; align-items:center; justify-content:center; gap:22px; z-index:3;
+  margin-top:28px; flex-wrap:wrap;
+}
+.tail-bar{
+  flex:1 1 160px; max-width:230px; height:18px; border-radius:20px; position:relative; overflow:visible;
+  background:linear-gradient(90deg, transparent, var(--accent-2) 35%, var(--accent-2) 65%, transparent);
+  box-shadow:var(--glow-red); animation:pulse-tail 2.4s ease-in-out infinite;
+}
+@keyframes pulse-tail{0%,100%{opacity:1}50%{opacity:.5}}
+.plate{
+  flex:none; background:linear-gradient(180deg,#f4f7f4,#dfe6df); color:#0b1a0f; border-radius:6px; padding:9px 22px;
+  display:flex; align-items:center; gap:9px; font-family:'Orbitron',sans-serif; font-weight:800; font-size:22px; letter-spacing:.08em;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.6), inset 0 0 0 2px #000;
+}
+.plate .ro{background:#1b3a8f; color:#fff; font-size:10px; font-weight:800; padding:3px 5px; border-radius:2px; letter-spacing:.02em; display:flex; flex-direction:column; align-items:center; line-height:1}
+.plate .ro span{font-size:7px}
+
+.smoke-layer{position:absolute; width:70px; height:70px; margin-left:-35px; margin-top:-35px; pointer-events:none; z-index:2; overflow:visible}
+/* left/top for .sm-left/.sm-right/.tl-left/.tl-right are computed and set
+   inline by JS (positionCarFX in main.js), which maps the photo's fixed
+   taillight/exhaust coordinates through the actual object-fit:cover
+   geometry — this keeps them pixel-accurate at any window size, instead
+   of drifting the way fixed percentages would. */
+.smoke-puff{position:absolute; bottom:2px; width:16px; height:16px; border-radius:50%; background:rgba(230,230,230,.85); filter:blur(2px); opacity:0}
+
+.taillight-glow{
+  position:absolute; left:0; top:0; width:0; height:0; pointer-events:none; z-index:2; overflow:visible;
+}
+.taillight-glow path{
+  fill:none; stroke:#ff2410; stroke-width:9; stroke-linecap:round; stroke-linejoin:round;
+  opacity:0; mix-blend-mode:screen;
+  filter:drop-shadow(0 0 3px rgba(255,40,15,.95)) drop-shadow(0 0 9px rgba(255,50,15,.8)) drop-shadow(0 0 18px rgba(255,60,20,.55));
+  transition:opacity .3s ease;
+  vector-effect:non-scaling-stroke;
+}
+.taillight-glow.lit path{opacity:1}
+
+.sound-status{
+  display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; font-family:'Orbitron',sans-serif;
+  font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted);
+}
+.sound-status .switch{width:40px; height:22px}
+.sound-status .switch::after{width:16px; height:16px}
+.sound-status .switch.on::after{transform:translateX(18px)}
+
+/* ---------------- Sections ---------------- */
+.section{padding:90px 0}
+.section-head{max-width:640px; margin-bottom:44px}
+.section-head h2{font-size:clamp(26px,3.4vw,38px); margin-top:12px}
+.section-head p{margin-top:12px; color:var(--text-muted); font-size:15px}
+.section-alt{background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+
+.grid{display:grid; gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:26px;
+  transition:.2s; box-shadow:var(--shadow-panel);
+}
+.card:hover{border-color:var(--border-strong); box-shadow:var(--glow); transform:translateY(-3px)}
+.card .ic{width:42px; height:42px; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:16px}
+.card h3{font-size:16px; margin-bottom:8px}
+.card p{color:var(--text-muted); font-size:13.5px}
+.card .price{margin-top:16px; font-family:'Orbitron',sans-serif; font-size:22px; color:var(--accent)}
+.card .price span{font-size:12px; color:var(--text-muted); font-family:'Manrope',sans-serif}
+
+.pricing-card{display:flex; flex-direction:column}
+.pricing-card .badge{align-self:flex-start}
+.pricing-card.featured{border-color:var(--border-strong); box-shadow:var(--glow)}
+.pricing-list{list-style:none; margin:16px 0 20px; padding:0; font-size:12.5px; color:var(--text-muted)}
+.pricing-list li{padding:7px 0; border-bottom:1px solid var(--border)}
+.pricing-list li:first-child{color:var(--accent); font-weight:700}
+.pricing-list li:last-child{border-bottom:none}
+.pricing-card .btn{margin-top:auto}
+.price-sub{font-size:11.5px; color:var(--text-muted); margin-top:4px}
+
+.cmp-table{width:100%; border-collapse:collapse; font-size:13px}
+.cmp-table th{text-align:left; padding:12px 16px; border-bottom:1px solid var(--border-strong); color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em}
+.cmp-table th:nth-child(2), .cmp-table th:nth-child(3){text-align:center}
+.cmp-table td{padding:11px 16px; border-bottom:1px solid var(--border); color:var(--text)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-cell{text-align:center}
+.cmp-cell svg{width:16px; height:16px; color:var(--accent)}
+.cmp-dash{color:var(--text-muted)}
+.cmp-soon{font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); background:var(--panel-2); border:1px solid var(--border); border-radius:20px; padding:3px 8px}
+
+.cap-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media (max-width:920px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.cap-grid{grid-template-columns:1fr}}
+.cap-tile{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; opacity:.62; transition:.15s}
+.cap-tile.is-live{opacity:1; border-color:var(--border-strong)}
+.cap-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+.cap-top .icon{color:var(--accent); width:20px; height:20px}
+.cap-method{font-size:9px; font-weight:800; letter-spacing:.08em; color:var(--text-muted); border:1px solid var(--border); border-radius:4px; padding:2px 6px; flex:none}
+.cap-name{display:block; font-size:12.5px; font-weight:700; color:var(--text); margin-bottom:12px; min-height:34px; line-height:1.35}
+.cap-status{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:20px}
+.cap-status.live{background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent)}
+.cap-status.soon{background:var(--panel-2); color:var(--text-muted); border:1px solid var(--border)}
+
+.stat-strip{display:flex; gap:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:10px}
+.stat-strip .stat{flex:1; padding:22px 20px; border-right:1px solid var(--border)}
+.stat-strip .stat:last-child{border-right:none}
+.stat-strip .stat b{display:block; font-family:'Orbitron',sans-serif; font-size:26px; color:var(--accent)}
+.stat-strip .stat span{font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em}
+@media (max-width:720px){.stat-strip{flex-wrap:wrap} .stat-strip .stat{flex:1 1 50%; border-bottom:1px solid var(--border)}}
+
+.steps{counter-reset:step; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:10px}
+@media (max-width:780px){.steps{grid-template-columns:1fr}}
+.step{position:relative; padding-left:8px}
+.step .n{font-family:'Orbitron',sans-serif; font-size:34px; color:var(--accent); opacity:.5}
+.step h4{margin-top:6px; font-size:15px}
+.step p{margin-top:6px; color:var(--text-muted); font-size:13.5px}
+
+.report-panel{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-top:26px;
+  display:none; box-shadow:var(--shadow-panel);
+}
+.report-panel.show{display:block; animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+.report-panel h4{font-size:14px; color:var(--accent); margin-bottom:14px; letter-spacing:.06em}
+.report-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media (max-width:640px){.report-grid{grid-template-columns:1fr}}
+.report-row{background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:12px 14px}
+.report-row span{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em}
+.report-row b{font-family:'Orbitron',sans-serif; font-size:15px; margin-top:4px; display:block; color:var(--text)}
+.report-row.ok b{color:var(--accent)}
+.report-row.warn b{color:var(--amber)}
+
+.report-loading, .report-error, .report-success{display:none}
+.report-panel.is-loading .report-loading{display:flex}
+.report-panel.is-error .report-error{display:block}
+.report-panel.is-success .report-success{display:block}
+
+.report-loading{align-items:center; gap:12px; color:var(--text-muted); font-size:13.5px}
+.spinner{width:20px; height:20px; border-radius:50%; border:2px solid var(--border); border-top-color:var(--accent); animation:spin .8s linear infinite; flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.report-error h4{color:var(--accent-2)}
+.report-error p{color:var(--text-muted); font-size:13.5px}
+
+.report-features{margin-top:16px}
+.report-features-label{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px}
+.badge-row [data-report-features]{display:contents}
+
+.report-unavailable{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
+
+.report-listings{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
+.listings-loading{display:none; align-items:center; gap:10px; color:var(--text-muted); font-size:13px; margin-top:8px}
+.report-listings.is-loading .listings-loading{display:flex}
+.listings-grid{display:none; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px}
+.report-listings.has-listings .listings-grid{display:grid}
+@media (max-width:780px){.listings-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.listings-grid{grid-template-columns:1fr}}
+.listing-card{background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:12px 14px; transition:.15s}
+.listing-card:hover{border-color:var(--border-strong)}
+.listing-card .lc-title{font-size:12.5px; font-weight:700; color:var(--text); display:block; margin-bottom:6px}
+.listing-card .lc-meta{font-size:11px; color:var(--text-muted); margin-top:4px; display:block}
+.listing-card .lc-vin{font-family:'Orbitron',sans-serif; font-size:10.5px; letter-spacing:.03em; color:var(--text-muted); margin-top:6px; display:block}
+.listing-card .lc-avail{font-size:10.5px; color:var(--text-muted); margin-top:4px; display:block; opacity:.8}
+.listing-card button.lc-link{display:block; width:100%; margin-top:10px; padding:7px 0; border:1px solid var(--border); border-radius:6px; background:transparent; font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--accent); cursor:pointer; transition:.15s; font-family:inherit}
+.listing-card button.lc-link:hover{border-color:var(--border-strong); box-shadow:var(--glow)}
+.listings-empty{display:none; margin-top:8px; color:var(--text-muted); font-size:12.5px}
+.report-listings.is-empty .listings-empty{display:block}
+.report-unavailable h5{font-size:11.5px; color:var(--text-muted); font-weight:700; margin-bottom:10px}
+.badge-muted{opacity:.55}
+
+.blog-card img, .placeholder-img{
+  width:100%; aspect-ratio:16/10; border-radius:10px; background:
+    repeating-linear-gradient(135deg, var(--panel-2) 0 14px, var(--panel) 14px 28px);
+  border:1px solid var(--border);
+}
+.blog-card .blog-cover{border-radius:0; border:none; border-bottom:1px solid var(--border); aspect-ratio:16/10; object-fit:cover; display:block}
+.blog-tip{
+  margin-top:12px; padding:9px 11px; border-radius:8px; background:color-mix(in srgb, var(--accent) 8%, transparent);
+  border:1px solid var(--border); font-size:12px; color:var(--text-muted); line-height:1.45;
+}
+.blog-tip b{color:var(--accent); font-family:'Orbitron',sans-serif; font-size:10px; letter-spacing:.04em; text-transform:uppercase; display:block; margin-bottom:3px}
+.tag{display:inline-block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--accent); border:1px solid var(--border-strong); padding:4px 9px; border-radius:20px}
+
+.faq{border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item summary{padding:18px 4px; cursor:pointer; font-weight:700; font-size:14.5px; display:flex; justify-content:space-between; list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+"; color:var(--accent); font-size:20px}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{padding:0 4px 18px; color:var(--text-muted); font-size:13.5px}
+
+.cta-band{border-top:1px solid var(--border); padding:70px 0; text-align:center}
+.cta-band h2{font-size:clamp(24px,3vw,34px)}
+.cta-band p{color:var(--text-muted); margin-top:10px}
+.cta-band .btn{margin-top:24px}
+
+/* Contact / forms */
+.form-field{margin-bottom:16px}
+.form-field label{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; font-weight:700}
+.form-field input, .form-field textarea, .form-field select{
+  width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:12px 13px; font-family:inherit; font-size:14px;
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus{outline:none; border-color:var(--border-strong); box-shadow:var(--glow)}
+.form-field textarea{min-height:130px; resize:vertical}
+
+.contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:32px}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.info-list li{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--border)}
+.info-list li b{display:block; font-size:13px}
+.info-list li span{color:var(--text-muted); font-size:13px}
+
+/* ---------------- Footer ---------------- */
+.site-footer{border-top:1px solid var(--border); padding:56px 0 26px; background:var(--bg-alt)}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px}
+@media (max-width:780px){.foot-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h5{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px}
+.foot-grid li{margin-bottom:9px; font-size:13.5px}
+.foot-grid li a:hover{color:var(--accent)}
+.foot-bottom{margin-top:40px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--text-muted)}
+
+/* Mobile nav drawer */
+.mobile-nav{
+  position:fixed; inset:0; background:color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter:blur(8px); z-index:100;
+  display:flex; flex-direction:column; padding:26px; transform:translateX(100%); transition:transform .3s ease;
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{font-family:'Orbitron',sans-serif; font-size:20px; padding:16px 4px; border-bottom:1px solid var(--border)}
+.mobile-nav .close-x{align-self:flex-end; width:38px; height:38px; border:1px solid var(--border); border-radius:8px; background:var(--panel-2); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer}
+
+/* Page hero (inner pages) */
+.page-hero{padding:56px 0 40px; border-bottom:1px solid var(--border)}
+.page-hero .eyebrow{margin-bottom:12px}
+.page-hero h1{font-size:clamp(28px,4vw,42px)}
+.page-hero p{margin-top:12px; color:var(--text-muted); max-width:620px}
+
+.breadcrumb{font-size:12px; color:var(--text-muted); margin-bottom:16px}
+.breadcrumb a:hover{color:var(--accent)}
+
+/* pricing table page */
+.price-table{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+.price-table .row{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; align-items:center; padding:16px 20px; border-bottom:1px solid var(--border); font-size:13.5px}
+.price-table .row:last-child{border-bottom:none}
+.price-table .row.head{background:var(--panel-2); font-family:'Orbitron',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted)}
+.price-table .row b{font-family:'Orbitron',sans-serif; color:var(--accent)}
+@media (max-width:640px){.price-table .row{grid-template-columns:1fr; gap:4px}}
+
+.blog-list{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+@media (max-width:900px){.blog-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.blog-list{grid-template-columns:1fr}}
+.blog-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; transition:.2s}
+.blog-card .placeholder-img{border-radius:0; border:none; border-bottom:1px solid var(--border); aspect-ratio:16/10}
+.blog-card .pad{padding:18px}
+.blog-card:hover{border-color:var(--border-strong); box-shadow:var(--glow); transform:translateY(-3px)}
+.blog-card h3{font-size:15.5px; margin:10px 0 8px}
+.blog-card p{color:var(--text-muted); font-size:13px}
+.blog-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:14px; text-transform:uppercase; letter-spacing:.04em}
+
+.team-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+@media (max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+.team-card{text-align:center; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:24px 16px}
+.team-card .av{width:74px; height:74px; border-radius:50%; margin:0 auto 14px; background:var(--panel-2); border:1px solid var(--border-strong); overflow:hidden}
+.team-card .av img{width:100%; height:100%; object-fit:cover; display:block}
+.team-card b{display:block; font-size:14px}
+.team-card span{font-size:12px; color:var(--text-muted)}
+
+.badge-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+.badge{font-size:11px; border:1px solid var(--border); padding:6px 12px; border-radius:20px; color:var(--text-muted)}
+
+</style>
+<title>Autentificare — VIN Test Auto</title>
+<meta name="description" content="Zonă de test pentru autentificare simulată.">
+
+</head>
+<body data-theme="dark">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-text"><span class="brand-title">VIN <b>AUTO</b></span><small>DECODARE VIN AUTO</small></span>
+    </a>
+    <nav class="nav-main">
+      <a href="index.html">Acasă</a>
+      <a href="verificare-vin.html">Verificare VIN</a>
+      <a href="servicii.html">Servicii</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="despre-noi.html">Despre noi</a>
+      <a href="cont.html" class="nav-account">Cont</a>
+    </nav>
+    <div class="head-actions">
+      <div class="theme-toggle header-theme-toggle">
+        <button data-theme="dark" class="active">DARK</button>
+        <button data-theme="light">LIGHT</button>
+      </div>
+      <div class="sound-toggle">
+        <svg class="sound-icon icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V15H8L13 19V5L8 9H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 8.5C17.5 9.5 18 10.7 18 12C18 13.3 17.5 14.5 16.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sound-label-text">Sunet motor</span>
+        <div class="switch on" data-sound-switch></div>
+        <span data-sound-label>ON</span>
+      </div>
+      <button class="burger" aria-label="Deschide meniul">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <div class="close-x">✕</div>
+  <a href="index.html">Acasă</a>
+  <a href="verificare-vin.html">Verificare VIN</a>
+  <a href="servicii.html">Servicii</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+  <a href="despre-noi.html">Despre noi</a>
+  <a href="cont.html">Cont</a>
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding-top:6px;">
+    <div class="theme-toggle">
+      <button data-theme="dark" class="active">DARK</button>
+      <button data-theme="light">LIGHT</button>
+    </div>
+    <div class="sound-toggle">
+      <span class="sound-label-text">Sunet</span>
+      <div class="switch on" data-sound-switch></div>
+      <span data-sound-label>ON</span>
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Acasă</a> / Cont client</div>
+    <span class="eyebrow">Zonă client</span>
+    <h1>Autentificare</h1>
+    <p>Intră în cont pentru a-ți vedea comenzile, creditele disponibile și istoricul verificărilor VIN.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:480px;">
+
+    <div class="card" style="border-color:var(--amber); margin-bottom:22px;">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <svg class="icon" style="color:var(--amber); flex:none; margin-top:2px;" viewBox="0 0 24 24" fill="none"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p style="margin:0; font-size:13px; color:var(--text-muted); line-height:1.6;">
+          <b style="color:var(--text);">Mediu de test.</b> Autentificarea de mai jos e simulată local, în browser — nu există server, nu există parolă reală verificată, iar datele introduse nu sunt trimise nicăieri. Poți intra cu orice email/parolă doar ca să vezi cum arată și cum funcționează contul de client.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="auth-tabs" style="display:flex; gap:8px; margin-bottom:20px; border-bottom:1px solid var(--border);">
+        <button type="button" class="auth-tab active" data-auth-tab="login" style="flex:1; padding:10px; background:none; border:none; border-bottom:2px solid var(--accent); color:var(--text); font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:.05em; cursor:pointer;">AUTENTIFICARE</button>
+        <button type="button" class="auth-tab" data-auth-tab="register" style="flex:1; padding:10px; background:none; border:none; border-bottom:2px solid transparent; color:var(--text-muted); font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:.05em; cursor:pointer;">ÎNREGISTRARE</button>
+      </div>
+
+      <form id="loginForm" data-auth-panel="login">
+        <div class="form-field"><label>Email</label><input type="email" placeholder="nume@email.com" required></div>
+        <div class="form-field"><label>Parolă</label><input type="password" placeholder="••••••••" required></div>
+        <button type="submit" class="btn btn-solid btn-block">Intră în cont</button>
+        <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:14px;">Test rapid: <button type="button" id="demoFill" style="background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0;font-size:12px;">completează automat un cont demo</button></p>
+      </form>
+
+      <form id="registerForm" data-auth-panel="register" style="display:none;">
+        <div class="form-field"><label>Nume complet</label><input type="text" placeholder="Popescu Ion" required></div>
+        <div class="form-field"><label>Email</label><input type="email" placeholder="nume@email.com" required></div>
+        <div class="form-field"><label>Parolă</label><input type="password" placeholder="minim 8 caractere" required></div>
+        <div class="form-field">
+          <label>Tip client</label>
+          <select>
+            <option value="fizica">Persoană fizică</option>
+            <option value="juridica">Persoană juridică</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-solid btn-block">Creează cont</button>
+      </form>
+
+      <div id="authError" style="display:none; margin-top:14px; padding:12px 14px; border-radius:var(--radius-sm); border:1px solid var(--accent-2); color:var(--accent-2); font-size:13px;"></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:14px;">
+          <span class="brand-text"><span class="brand-title">VIN <b>AUTO</b></span></span>
+        </a>
+        <p style="color:var(--text-muted); font-size:13px; max-width:280px; margin-top:14px;">
+          Decodare VIN cu specificații tehnice complete, direct din baza de date a producătorului. Cunoaște-ți mașina înainte să cumperi.
+        </p>
+        <div class="badge-row">
+          <span class="badge">Date oficiale producător</span>
+          <span class="badge">Plată securizată</span>
+        </div>
+        <div style="margin-top:16px; font-size:11.5px; color:var(--text-muted); line-height:1.7;">
+          <b style="color:var(--text); display:block;">DIGITAL DOCUMENT S.R.L.</b>
+          CUI: 48997296 · Reg. Com.: J08/3030/2023<br>
+          Brașov, România<br>
+          <a href="mailto:digitaldocumentt@gmail.com" style="color:var(--text-muted);">digitaldocumentt@gmail.com</a><br>
+          Program: 08:00 – 22:00
+        </div>
+      </div>
+      <div>
+        <h5>Servicii</h5>
+        <ul>
+          <li><a href="verificare-vin.html">Decodare VIN</a></li>
+          <li><a href="servicii.html">Specificații tehnice</a></li>
+          <li><a href="servicii.html">Dotări & opțiuni</a></li>
+          <li><a href="servicii.html">Producător & origine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Companie</h5>
+        <ul>
+          <li><a href="despre-noi.html">Despre noi</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin/index.html">Panou admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Termeni și condiții</a></li>
+          <li><a href="#">Politica de confidențialitate</a></li>
+          <li><a href="#">Politica cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DIGITAL DOCUMENT S.R.L. Toate drepturile rezervate.</span>
+      <span>Făcut pentru șoferi care nu cumpără cu ochii închiși.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Theme ---------- */
+  var THEME_KEY = "vta_theme";
+  function applyTheme(t){
+    document.body.setAttribute("data-theme", t);
+    document.querySelectorAll(".theme-toggle button").forEach(function(b){
+      b.classList.toggle("active", b.dataset.theme === t);
+    });
+    try{ sessionStorage.setItem(THEME_KEY, t); }catch(e){}
+  }
+  function initTheme(){
+    var saved = "dark";
+    try{ saved = sessionStorage.getItem(THEME_KEY) || "dark"; }catch(e){}
+    applyTheme(saved);
+    document.querySelectorAll(".theme-toggle button").forEach(function(b){
+      b.addEventListener("click", function(){ applyTheme(b.dataset.theme); });
+    });
+  }
+
+  /* ---------- Sound toggle (visual only on this page) ---------- */
+  var SOUND_KEY = "vta_sound";
+  function soundEnabled(){ try{ return sessionStorage.getItem(SOUND_KEY) !== "off"; }catch(e){ return true; } }
+  function setSound(on){
+    try{ sessionStorage.setItem(SOUND_KEY, on ? "on" : "off"); }catch(e){}
+    document.querySelectorAll(".switch[data-sound-switch]").forEach(function(s){ s.classList.toggle("on", on); });
+    document.querySelectorAll("[data-sound-label]").forEach(function(l){ l.textContent = on ? "ON" : "OFF"; });
+  }
+  function initSoundToggle(){
+    setSound(soundEnabled());
+    document.querySelectorAll(".switch[data-sound-switch]").forEach(function(s){
+      s.addEventListener("click", function(){ setSound(!soundEnabled()); });
+    });
+  }
+
+  /* ---------- Mobile nav ---------- */
+  function initMobileNav(){
+    var burger = document.querySelector(".burger");
+    var drawer = document.querySelector(".mobile-nav");
+    if(!burger || !drawer) return;
+    burger.addEventListener("click", function(){ drawer.classList.add("open"); });
+    drawer.querySelectorAll("a, .close-x").forEach(function(el){
+      el.addEventListener("click", function(){ drawer.classList.remove("open"); });
+    });
+  }
+
+  function markActive(){
+    var path = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-main a, .mobile-nav a").forEach(function(a){
+      if(a.getAttribute("href") === path) a.classList.add("active");
+    });
+  }
+
+  /* ---------- SIMULATED auth (client-side only, no backend) ---------- */
+  var SESSION_KEY = "vta_test_session";
+
+  function buildMockAccount(name, email, type){
+    return {
+      name: name || "Client Test",
+      email: email || "client.test@exemplu.ro",
+      type: type || "fizica",
+      loggedInAt: new Date().toISOString(),
+      credits: { total: 3, used: 1, remaining: 2 },
+      orders: [
+        { id: "CMD-1249", vin: "WVWZZZ1KZAW123456", date: "23.06.2026", status: "Finalizată", amount: "19,90 RON" },
+        { id: "CMD-1233", vin: "VF1RFB00366123456", date: "14.06.2026", status: "Finalizată", amount: "12,70 RON" },
+        { id: "CMD-1201", vin: "WBA3A5C50DF123456", date: "02.06.2026", status: "În așteptare", amount: "10,70 RON" }
+      ],
+      checks: [
+        { vin: "WVWZZZ1KZAW123456", endpoint: "Decodare VIN", date: "23.06.2026 14:12" },
+        { vin: "WVWZZZ1KZAW123456", endpoint: "Istoric kilometraj", date: "23.06.2026 14:13" },
+        { vin: "VF1RFB00366123456", endpoint: "Decodare VIN", date: "14.06.2026 09:40" },
+        { vin: "WBA3A5C50DF123456", endpoint: "Verificare furt", date: "02.06.2026 18:05" }
+      ]
+    };
+  }
+
+  function showAuthError(msg){
+    var el = document.getElementById("authError");
+    el.textContent = msg;
+    el.style.display = "block";
+  }
+  function hideAuthError(){
+    var el = document.getElementById("authError");
+    if(el) el.style.display = "none";
+  }
+
+  function initAuthTabs(){
+    var tabs = document.querySelectorAll("[data-auth-tab]");
+    tabs.forEach(function(tab){
+      tab.addEventListener("click", function(){
+        tabs.forEach(function(t){
+          t.classList.toggle("active", t === tab);
+          t.style.borderBottomColor = (t === tab) ? "var(--accent)" : "transparent";
+          t.style.color = (t === tab) ? "var(--text)" : "var(--text-muted)";
+        });
+        document.querySelectorAll("[data-auth-panel]").forEach(function(p){
+          p.style.display = (p.dataset.authPanel === tab.dataset.authTab) ? "block" : "none";
+        });
+        hideAuthError();
+      });
+    });
+  }
+
+  function initAuthForms(){
+    var loginForm = document.getElementById("loginForm");
+    var registerForm = document.getElementById("registerForm");
+
+    if(loginForm){
+      loginForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        hideAuthError();
+        var email = loginForm.querySelector('input[type="email"]').value.trim();
+        var pass = loginForm.querySelector('input[type="password"]').value;
+        if(!email || !pass){ showAuthError("Completează email și parolă (orice valoare merge — e simulare)."); return; }
+        var account = buildMockAccount(null, email, "fizica");
+        try{ sessionStorage.setItem(SESSION_KEY, JSON.stringify(account)); }catch(err){}
+        window.location.href = "cont.html";
+      });
+    }
+
+    if(registerForm){
+      registerForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        hideAuthError();
+        var inputs = registerForm.querySelectorAll("input");
+        var name = inputs[0].value.trim();
+        var email = inputs[1].value.trim();
+        var pass = inputs[2].value;
+        var type = registerForm.querySelector("select").value;
+        if(!name || !email || !pass){ showAuthError("Completează toate câmpurile (orice valoare merge — e simulare)."); return; }
+        var account = buildMockAccount(name, email, type);
+        account.credits = { total: 0, used: 0, remaining: 0 };
+        account.orders = [];
+        account.checks = [];
+        try{ sessionStorage.setItem(SESSION_KEY, JSON.stringify(account)); }catch(err){}
+        window.location.href = "cont.html";
+      });
+    }
+
+    var demoBtn = document.getElementById("demoFill");
+    if(demoBtn){
+      demoBtn.addEventListener("click", function(){
+        loginForm.querySelector('input[type="email"]').value = "client.demo@exemplu.ro";
+        loginForm.querySelector('input[type="password"]').value = "parola-test";
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    initTheme();
+    initSoundToggle();
+    initMobileNav();
+    markActive();
+    initAuthTabs();
+    initAuthForms();
+  });
+})();
+</script>
+
+</body>
+</html>

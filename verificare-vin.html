@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ============================================================
+   VIN TEST AUTO — core stylesheet
+   Tokens: dashboard-neon on asphalt. Green telemetry accent,
+   taillight-red for alerts, Orbitron for the dash-readout
+   headings, Manrope for body copy.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#07080a;
+  --bg-alt:#0c0e10;
+  --panel:#111413;
+  --panel-2:#161a18;
+  --border:rgba(57,255,140,.16);
+  --border-strong:rgba(57,255,140,.4);
+  --text:#eef4ef;
+  --text-muted:#8fa096;
+  --accent:#39ff8a;
+  --accent-dim:#1f9d54;
+  --accent-2:#ff3b3b;
+  --accent-2-dim:#a01f1f;
+  --amber:#ffb020;
+  --glow: 0 0 10px rgba(57,255,140,.55), 0 0 28px rgba(57,255,140,.22);
+  --glow-red: 0 0 10px rgba(255,59,59,.6), 0 0 28px rgba(255,59,59,.25);
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow-panel: 0 20px 60px -25px rgba(0,0,0,.7);
+  --maxw:1280px;
+  color-scheme: dark;
+
+  /* hero illustration tokens */
+  --sky-top:#0a0c14;
+  --sky-mid:#2b1f2e;
+  --sky-horizon:#ff8a4c;
+  --mountain-1:#1a1f22;
+  --mountain-2:#11141a;
+  --road:#15171a;
+  --road-line:#4a5049;
+  --fog:#ffffff;
+  --car-body:#141517;
+  --car-body-2:#2c2e31;
+}
+
+[data-theme="light"]{
+  --bg:#eef2ee;
+  --bg-alt:#e5ebe5;
+  --panel:#ffffff;
+  --panel-2:#f3f6f2;
+  --border:rgba(16,110,60,.18);
+  --border-strong:rgba(16,110,60,.45);
+  --text:#0e1712;
+  --text-muted:#4d5a51;
+  --accent:#0f9d4d;
+  --accent-dim:#0b7a3c;
+  --accent-2:#d81f1f;
+  --accent-2-dim:#a11414;
+  --amber:#a86400;
+  --glow: 0 0 10px rgba(15,157,77,.35), 0 0 26px rgba(15,157,77,.15);
+  --glow-red: 0 0 10px rgba(216,31,31,.35), 0 0 26px rgba(216,31,31,.15);
+  --shadow-panel: 0 20px 50px -30px rgba(20,30,20,.35);
+  color-scheme: light;
+
+  --sky-top:#bfdcf3;
+  --sky-mid:#e9f3fb;
+  --sky-horizon:#ffffff;
+  --mountain-1:#8ca6ba;
+  --mountain-2:#b9d0e0;
+  --road:#767b7e;
+  --road-line:#ffffff;
+  --fog:#ffffff;
+  --car-body:#f4f6f4;
+  --car-body-2:#c9d1cc;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+/* Safety default: any icon SVG (class="icon") gets a sane fixed size unless
+   a more specific rule overrides it — prevents unconstrained SVGs from
+   inflating to their browser-default intrinsic size inside flex containers. */
+.icon{width:20px; height:20px; flex:none; display:inline-block; vertical-align:middle}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Manrope',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  transition:background-color .35s ease, color .35s ease;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.font-dash{font-family:'Orbitron',sans-serif; letter-spacing:.01em; margin:0}
+p{margin:0}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+ul{margin:0; padding:0; list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+@media (max-width:720px){.wrap{padding:0 18px}}
+
+.eyebrow{
+  font-family:'Orbitron',sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent); display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:var(--glow)}
+
+/* ---------------- Header ---------------- */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.site-header .wrap{display:flex; align-items:center; justify-content:space-between; height:76px; gap:24px}
+.brand{display:flex; align-items:center; gap:11px; font-family:'Orbitron',sans-serif; font-weight:800; font-size:19px; white-space:nowrap}
+.brand-icon{width:46px; height:auto; flex:none; overflow:visible}
+.brand-icon path{fill:none; stroke:var(--accent); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent))}
+.brand-text{display:flex; flex-direction:column; line-height:1.02}
+.brand-title{display:block}
+.brand-title b{color:var(--accent)}
+.brand small{display:block; font-size:9px; letter-spacing:.18em; color:var(--text-muted); font-family:'Manrope',sans-serif; font-weight:700; margin-top:2px}
+
+.nav-main{display:flex; align-items:center; gap:6px}
+.nav-main a{
+  font-size:13.5px; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
+  padding:10px 14px; border-radius:8px; color:var(--text-muted); border:1px solid transparent; transition:.2s;
+}
+.nav-main a:hover, .nav-main a.active{
+  color:var(--accent); border-color:var(--border-strong); box-shadow:var(--glow); background:color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.head-actions{display:flex; align-items:center; gap:14px}
+.sound-toggle{
+  display:flex; align-items:center; gap:9px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); font-weight:700;
+}
+.sound-toggle .sound-icon{display:none; width:15px; height:15px; color:var(--accent)}
+.switch{position:relative; width:44px; height:24px; border-radius:20px; background:var(--panel-2); border:1px solid var(--border); cursor:pointer; transition:.25s}
+.switch::after{content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--text-muted); transition:.25s}
+.switch.on{border-color:var(--border-strong); background:color-mix(in srgb, var(--accent) 22%, var(--panel-2))}
+.switch.on::after{transform:translateX(20px); background:var(--accent); box-shadow:var(--glow)}
+
+.theme-toggle{
+  display:flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:20px; padding:4px; background:var(--panel-2);
+}
+.theme-toggle button{
+  border:none; background:transparent; color:var(--text-muted); font-size:11px; font-weight:800; letter-spacing:.08em;
+  padding:6px 12px; border-radius:16px; cursor:pointer; transition:.2s;
+}
+.theme-toggle button.active{background:var(--accent); color:#031406; box-shadow:var(--glow)}
+
+.burger{display:none; width:38px; height:38px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); align-items:center; justify-content:center; cursor:pointer}
+@media (max-width:1180px){
+  .nav-main{display:none}
+  .burger{display:flex}
+}
+@media (max-width:700px){
+  .head-actions{gap:8px}
+  .header-theme-toggle{display:none}
+  .sound-toggle .sound-label-text, .sound-toggle [data-sound-label]{display:none}
+  .sound-toggle .sound-icon{display:block}
+  .sound-toggle{gap:6px}
+}
+@media (max-width:380px){
+  .brand small{display:none}
+}
+
+/* ---------------- Buttons (neon hover) ---------------- */
+.btn{
+  --btn-c: var(--accent);
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:'Orbitron',sans-serif; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+  padding:14px 22px; border-radius:10px; cursor:pointer; border:1px solid var(--btn-c);
+  background:transparent; color:var(--btn-c); transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  white-space:nowrap;
+}
+.btn:hover, .btn:focus-visible{
+  box-shadow: 0 0 0 1px var(--btn-c), 0 0 16px color-mix(in srgb, var(--btn-c) 70%, transparent), 0 0 40px color-mix(in srgb, var(--btn-c) 40%, transparent);
+  transform:translateY(-1px);
+}
+.btn svg{width:16px; height:16px; flex:none}
+.btn-solid{background:var(--btn-c); color:#03170a}
+.btn-solid:hover{background:var(--btn-c)}
+.btn-red{--btn-c:var(--accent-2)}
+.btn-ghost{--btn-c: var(--text-muted); color:var(--text)}
+.btn-ghost:hover{--btn-c: var(--text)}
+.btn-sm{padding:9px 14px; font-size:11px}
+.btn-block{width:100%}
+
+/* ---------------- Buttons grid (dash actions like reference) ---------------- */
+.action-grid{display:grid; grid-template-columns:repeat(8,1fr); gap:10px; margin-top:22px}
+@media (max-width:1080px){.action-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.action-grid{grid-template-columns:repeat(3,1fr)}}
+.action-tile{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:14px 6px;
+  display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; cursor:pointer;
+  transition:.2s; color:var(--text-muted);
+}
+.action-tile svg{width:22px; height:22px; stroke:currentColor}
+.action-tile span{font-size:10.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase}
+.action-tile:hover{border-color:var(--border-strong); color:var(--accent); box-shadow:var(--glow); transform:translateY(-2px)}
+
+/* ---------------- Hero ---------------- */
+.hero{position:relative; padding:36px 0 60px}
+.hero h1{font-size:clamp(30px,4.6vw,52px); line-height:1.04; font-weight:800}
+.hero h1 .accent{color:var(--accent); text-shadow:0 0 30px color-mix(in srgb, var(--accent) 60%, transparent)}
+.hero .lead{margin-top:10px; font-family:'Orbitron',sans-serif; font-weight:600; font-size:12.5px; letter-spacing:.2em; color:var(--text-muted); text-transform:uppercase}
+
+.vin-form{
+  margin-top:24px; display:flex; gap:10px; max-width:520px; background:var(--panel); border:1px solid var(--border);
+  padding:8px; border-radius:12px; box-shadow:var(--shadow-panel);
+}
+.vin-form input{
+  flex:1; background:transparent; border:none; color:var(--text); font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:.08em;
+  padding:11px 13px; text-transform:uppercase; min-width:0;
+}
+.vin-form input::placeholder{color:var(--text-muted); font-family:'Manrope',sans-serif; text-transform:none; letter-spacing:0}
+.vin-form input:focus{outline:none}
+.vin-form .btn{padding:11px 18px}
+@media (max-width:520px){
+  .vin-form{flex-direction:column; align-items:stretch}
+  .vin-form .btn{width:100%}
+}
+
+.trust-row{display:flex; gap:26px; margin-top:24px; flex-wrap:wrap}
+.trust-item{display:flex; gap:9px; align-items:flex-start; max-width:170px}
+.trust-item .ic{width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:color-mix(in srgb, var(--panel) 60%, transparent); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; color:var(--accent); flex:none}
+.trust-item .ic svg{width:15px; height:15px}
+.trust-item b{display:block; font-size:12.5px; font-family:'Orbitron',sans-serif}
+.trust-item span{font-size:11.5px; color:var(--text-muted)}
+
+/* -------- Hero frame: illustrated scene + lower control strip -------- */
+.hero-frame{
+  margin-top:32px; border:1px solid var(--border); border-radius:22px; overflow:hidden;
+  box-shadow:var(--shadow-panel); background:var(--panel);
+}
+.hero-photo{position:relative; min-height:460px}
+.hero-photo .scene-bg{position:absolute; inset:0; z-index:0; overflow:hidden}
+.hero-photo .scene-bg svg{width:100%; height:100%; display:block}
+.hero-photo .scene-bg img{width:100%; height:100%; object-fit:cover}
+.scene-photo{display:none}
+[data-theme="dark"] .scene-photo.theme-dark{display:block}
+[data-theme="light"] .scene-photo.theme-light{display:block}
+.photo-credit{position:absolute; right:12px; bottom:10px; z-index:2; font-size:9.5px; letter-spacing:.03em; color:rgba(255,255,255,.6); text-shadow:0 1px 3px rgba(0,0,0,.6)}
+[data-theme="light"] .photo-credit{color:rgba(255,255,255,.85)}
+.hero-photo::before{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(100deg, var(--panel) 0%, color-mix(in srgb, var(--panel) 72%, transparent) 32%, color-mix(in srgb, var(--panel) 18%, transparent) 56%, transparent 74%);
+}
+.hero-copy{position:relative; z-index:2; padding:46px 44px; max-width:600px}
+@media (max-width:860px){.hero-photo{min-height:400px} .hero-copy{padding:30px 24px}}
+@media (max-width:560px){.hero-photo{min-height:340px} .hero-copy{padding:24px 18px}}
+
+.hero-lower{position:relative; padding:26px 44px 32px; border-top:1px solid var(--border)}
+@media (max-width:860px){.hero-lower{padding:22px 24px}}
+@media (max-width:560px){.hero-lower{padding:18px}}
+
+/* Plate + taillight strip (simplified: two glowing streaks flanking the plate) */
+.plate-strip{
+  position:relative; display:flex; align-items:center; justify-content:center; gap:22px; z-index:3;
+  margin-top:28px; flex-wrap:wrap;
+}
+.tail-bar{
+  flex:1 1 160px; max-width:230px; height:18px; border-radius:20px; position:relative; overflow:visible;
+  background:linear-gradient(90deg, transparent, var(--accent-2) 35%, var(--accent-2) 65%, transparent);
+  box-shadow:var(--glow-red); animation:pulse-tail 2.4s ease-in-out infinite;
+}
+@keyframes pulse-tail{0%,100%{opacity:1}50%{opacity:.5}}
+.plate{
+  flex:none; background:linear-gradient(180deg,#f4f7f4,#dfe6df); color:#0b1a0f; border-radius:6px; padding:9px 22px;
+  display:flex; align-items:center; gap:9px; font-family:'Orbitron',sans-serif; font-weight:800; font-size:22px; letter-spacing:.08em;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.6), inset 0 0 0 2px #000;
+}
+.plate .ro{background:#1b3a8f; color:#fff; font-size:10px; font-weight:800; padding:3px 5px; border-radius:2px; letter-spacing:.02em; display:flex; flex-direction:column; align-items:center; line-height:1}
+.plate .ro span{font-size:7px}
+
+.smoke-layer{position:absolute; width:70px; height:70px; margin-left:-35px; margin-top:-35px; pointer-events:none; z-index:2; overflow:visible}
+/* left/top for .sm-left/.sm-right/.tl-left/.tl-right are computed and set
+   inline by JS (positionCarFX in main.js), which maps the photo's fixed
+   taillight/exhaust coordinates through the actual object-fit:cover
+   geometry — this keeps them pixel-accurate at any window size, instead
+   of drifting the way fixed percentages would. */
+.smoke-puff{position:absolute; bottom:2px; width:16px; height:16px; border-radius:50%; background:rgba(230,230,230,.85); filter:blur(2px); opacity:0}
+
+.taillight-glow{
+  position:absolute; left:0; top:0; width:0; height:0; pointer-events:none; z-index:2; overflow:visible;
+}
+.taillight-glow path{
+  fill:none; stroke:#ff2410; stroke-width:9; stroke-linecap:round; stroke-linejoin:round;
+  opacity:0; mix-blend-mode:screen;
+  filter:drop-shadow(0 0 3px rgba(255,40,15,.95)) drop-shadow(0 0 9px rgba(255,50,15,.8)) drop-shadow(0 0 18px rgba(255,60,20,.55));
+  transition:opacity .3s ease;
+  vector-effect:non-scaling-stroke;
+}
+.taillight-glow.lit path{opacity:1}
+
+.sound-status{
+  display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; font-family:'Orbitron',sans-serif;
+  font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted);
+}
+.sound-status .switch{width:40px; height:22px}
+.sound-status .switch::after{width:16px; height:16px}
+.sound-status .switch.on::after{transform:translateX(18px)}
+
+/* ---------------- Sections ---------------- */
+.section{padding:90px 0}
+.section-head{max-width:640px; margin-bottom:44px}
+.section-head h2{font-size:clamp(26px,3.4vw,38px); margin-top:12px}
+.section-head p{margin-top:12px; color:var(--text-muted); font-size:15px}
+.section-alt{background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+
+.grid{display:grid; gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-4,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:26px;
+  transition:.2s; box-shadow:var(--shadow-panel);
+}
+.card:hover{border-color:var(--border-strong); box-shadow:var(--glow); transform:translateY(-3px)}
+.card .ic{width:42px; height:42px; border-radius:10px; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:16px}
+.card h3{font-size:16px; margin-bottom:8px}
+.card p{color:var(--text-muted); font-size:13.5px}
+.card .price{margin-top:16px; font-family:'Orbitron',sans-serif; font-size:22px; color:var(--accent)}
+.card .price span{font-size:12px; color:var(--text-muted); font-family:'Manrope',sans-serif}
+
+.pricing-card{display:flex; flex-direction:column}
+.pricing-card .badge{align-self:flex-start}
+.pricing-card.featured{border-color:var(--border-strong); box-shadow:var(--glow)}
+.pricing-list{list-style:none; margin:16px 0 20px; padding:0; font-size:12.5px; color:var(--text-muted)}
+.pricing-list li{padding:7px 0; border-bottom:1px solid var(--border)}
+.pricing-list li:first-child{color:var(--accent); font-weight:700}
+.pricing-list li:last-child{border-bottom:none}
+.pricing-card .btn{margin-top:auto}
+.price-sub{font-size:11.5px; color:var(--text-muted); margin-top:4px}
+
+.cmp-table{width:100%; border-collapse:collapse; font-size:13px}
+.cmp-table th{text-align:left; padding:12px 16px; border-bottom:1px solid var(--border-strong); color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em}
+.cmp-table th:nth-child(2), .cmp-table th:nth-child(3){text-align:center}
+.cmp-table td{padding:11px 16px; border-bottom:1px solid var(--border); color:var(--text)}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-cell{text-align:center}
+.cmp-cell svg{width:16px; height:16px; color:var(--accent)}
+.cmp-dash{color:var(--text-muted)}
+.cmp-soon{font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); background:var(--panel-2); border:1px solid var(--border); border-radius:20px; padding:3px 8px}
+
+.cap-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media (max-width:920px){.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.cap-grid{grid-template-columns:1fr}}
+.cap-tile{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; opacity:.62; transition:.15s}
+.cap-tile.is-live{opacity:1; border-color:var(--border-strong)}
+.cap-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+.cap-top .icon{color:var(--accent); width:20px; height:20px}
+.cap-method{font-size:9px; font-weight:800; letter-spacing:.08em; color:var(--text-muted); border:1px solid var(--border); border-radius:4px; padding:2px 6px; flex:none}
+.cap-name{display:block; font-size:12.5px; font-weight:700; color:var(--text); margin-bottom:12px; min-height:34px; line-height:1.35}
+.cap-status{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:20px}
+.cap-status.live{background:color-mix(in srgb, var(--accent) 20%, transparent); color:var(--accent)}
+.cap-status.soon{background:var(--panel-2); color:var(--text-muted); border:1px solid var(--border)}
+
+.stat-strip{display:flex; gap:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:10px}
+.stat-strip .stat{flex:1; padding:22px 20px; border-right:1px solid var(--border)}
+.stat-strip .stat:last-child{border-right:none}
+.stat-strip .stat b{display:block; font-family:'Orbitron',sans-serif; font-size:26px; color:var(--accent)}
+.stat-strip .stat span{font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em}
+@media (max-width:720px){.stat-strip{flex-wrap:wrap} .stat-strip .stat{flex:1 1 50%; border-bottom:1px solid var(--border)}}
+
+.steps{counter-reset:step; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:10px}
+@media (max-width:780px){.steps{grid-template-columns:1fr}}
+.step{position:relative; padding-left:8px}
+.step .n{font-family:'Orbitron',sans-serif; font-size:34px; color:var(--accent); opacity:.5}
+.step h4{margin-top:6px; font-size:15px}
+.step p{margin-top:6px; color:var(--text-muted); font-size:13.5px}
+
+.report-panel{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-top:26px;
+  display:none; box-shadow:var(--shadow-panel);
+}
+.report-panel.show{display:block; animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+.report-panel h4{font-size:14px; color:var(--accent); margin-bottom:14px; letter-spacing:.06em}
+.report-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media (max-width:640px){.report-grid{grid-template-columns:1fr}}
+.report-row{background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:12px 14px}
+.report-row span{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em}
+.report-row b{font-family:'Orbitron',sans-serif; font-size:15px; margin-top:4px; display:block; color:var(--text)}
+.report-row.ok b{color:var(--accent)}
+.report-row.warn b{color:var(--amber)}
+
+.report-loading, .report-error, .report-success{display:none}
+.report-panel.is-loading .report-loading{display:flex}
+.report-panel.is-error .report-error{display:block}
+.report-panel.is-success .report-success{display:block}
+
+.report-loading{align-items:center; gap:12px; color:var(--text-muted); font-size:13.5px}
+.spinner{width:20px; height:20px; border-radius:50%; border:2px solid var(--border); border-top-color:var(--accent); animation:spin .8s linear infinite; flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.report-error h4{color:var(--accent-2)}
+.report-error p{color:var(--text-muted); font-size:13.5px}
+
+.report-features{margin-top:16px}
+.report-features-label{display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px}
+.badge-row [data-report-features]{display:contents}
+
+.report-unavailable{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
+
+.report-listings{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
+.listings-loading{display:none; align-items:center; gap:10px; color:var(--text-muted); font-size:13px; margin-top:8px}
+.report-listings.is-loading .listings-loading{display:flex}
+.listings-grid{display:none; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px}
+.report-listings.has-listings .listings-grid{display:grid}
+@media (max-width:780px){.listings-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.listings-grid{grid-template-columns:1fr}}
+.listing-card{background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:12px 14px; transition:.15s}
+.listing-card:hover{border-color:var(--border-strong)}
+.listing-card .lc-title{font-size:12.5px; font-weight:700; color:var(--text); display:block; margin-bottom:6px}
+.listing-card .lc-meta{font-size:11px; color:var(--text-muted); margin-top:4px; display:block}
+.listing-card .lc-vin{font-family:'Orbitron',sans-serif; font-size:10.5px; letter-spacing:.03em; color:var(--text-muted); margin-top:6px; display:block}
+.listing-card .lc-avail{font-size:10.5px; color:var(--text-muted); margin-top:4px; display:block; opacity:.8}
+.listing-card button.lc-link{display:block; width:100%; margin-top:10px; padding:7px 0; border:1px solid var(--border); border-radius:6px; background:transparent; font-size:11px; font-weight:700; letter-spacing:.03em; color:var(--accent); cursor:pointer; transition:.15s; font-family:inherit}
+.listing-card button.lc-link:hover{border-color:var(--border-strong); box-shadow:var(--glow)}
+.listings-empty{display:none; margin-top:8px; color:var(--text-muted); font-size:12.5px}
+.report-listings.is-empty .listings-empty{display:block}
+.report-unavailable h5{font-size:11.5px; color:var(--text-muted); font-weight:700; margin-bottom:10px}
+.badge-muted{opacity:.55}
+
+.blog-card img, .placeholder-img{
+  width:100%; aspect-ratio:16/10; border-radius:10px; background:
+    repeating-linear-gradient(135deg, var(--panel-2) 0 14px, var(--panel) 14px 28px);
+  border:1px solid var(--border);
+}
+.blog-card .blog-cover{border-radius:0; border:none; border-bottom:1px solid var(--border); aspect-ratio:16/10; object-fit:cover; display:block}
+.blog-tip{
+  margin-top:12px; padding:9px 11px; border-radius:8px; background:color-mix(in srgb, var(--accent) 8%, transparent);
+  border:1px solid var(--border); font-size:12px; color:var(--text-muted); line-height:1.45;
+}
+.blog-tip b{color:var(--accent); font-family:'Orbitron',sans-serif; font-size:10px; letter-spacing:.04em; text-transform:uppercase; display:block; margin-bottom:3px}
+.tag{display:inline-block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:var(--accent); border:1px solid var(--border-strong); padding:4px 9px; border-radius:20px}
+
+.faq{border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item summary{padding:18px 4px; cursor:pointer; font-weight:700; font-size:14.5px; display:flex; justify-content:space-between; list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+"; color:var(--accent); font-size:20px}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{padding:0 4px 18px; color:var(--text-muted); font-size:13.5px}
+
+.cta-band{border-top:1px solid var(--border); padding:70px 0; text-align:center}
+.cta-band h2{font-size:clamp(24px,3vw,34px)}
+.cta-band p{color:var(--text-muted); margin-top:10px}
+.cta-band .btn{margin-top:24px}
+
+/* Contact / forms */
+.form-field{margin-bottom:16px}
+.form-field label{display:block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:7px; font-weight:700}
+.form-field input, .form-field textarea, .form-field select{
+  width:100%; background:var(--panel-2); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:12px 13px; font-family:inherit; font-size:14px;
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus{outline:none; border-color:var(--border-strong); box-shadow:var(--glow)}
+.form-field textarea{min-height:130px; resize:vertical}
+
+.contact-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:32px}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.info-list li{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--border)}
+.info-list li b{display:block; font-size:13px}
+.info-list li span{color:var(--text-muted); font-size:13px}
+
+/* ---------------- Footer ---------------- */
+.site-footer{border-top:1px solid var(--border); padding:56px 0 26px; background:var(--bg-alt)}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px}
+@media (max-width:780px){.foot-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h5{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px}
+.foot-grid li{margin-bottom:9px; font-size:13.5px}
+.foot-grid li a:hover{color:var(--accent)}
+.foot-bottom{margin-top:40px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--text-muted)}
+
+/* Mobile nav drawer */
+.mobile-nav{
+  position:fixed; inset:0; background:color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter:blur(8px); z-index:100;
+  display:flex; flex-direction:column; padding:26px; transform:translateX(100%); transition:transform .3s ease;
+}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav a{font-family:'Orbitron',sans-serif; font-size:20px; padding:16px 4px; border-bottom:1px solid var(--border)}
+.mobile-nav .close-x{align-self:flex-end; width:38px; height:38px; border:1px solid var(--border); border-radius:8px; background:var(--panel-2); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer}
+
+/* Page hero (inner pages) */
+.page-hero{padding:56px 0 40px; border-bottom:1px solid var(--border)}
+.page-hero .eyebrow{margin-bottom:12px}
+.page-hero h1{font-size:clamp(28px,4vw,42px)}
+.page-hero p{margin-top:12px; color:var(--text-muted); max-width:620px}
+
+.breadcrumb{font-size:12px; color:var(--text-muted); margin-bottom:16px}
+.breadcrumb a:hover{color:var(--accent)}
+
+/* pricing table page */
+.price-table{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+.price-table .row{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; align-items:center; padding:16px 20px; border-bottom:1px solid var(--border); font-size:13.5px}
+.price-table .row:last-child{border-bottom:none}
+.price-table .row.head{background:var(--panel-2); font-family:'Orbitron',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted)}
+.price-table .row b{font-family:'Orbitron',sans-serif; color:var(--accent)}
+@media (max-width:640px){.price-table .row{grid-template-columns:1fr; gap:4px}}
+
+.blog-list{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+@media (max-width:900px){.blog-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.blog-list{grid-template-columns:1fr}}
+.blog-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; transition:.2s}
+.blog-card .placeholder-img{border-radius:0; border:none; border-bottom:1px solid var(--border); aspect-ratio:16/10}
+.blog-card .pad{padding:18px}
+.blog-card:hover{border-color:var(--border-strong); box-shadow:var(--glow); transform:translateY(-3px)}
+.blog-card h3{font-size:15.5px; margin:10px 0 8px}
+.blog-card p{color:var(--text-muted); font-size:13px}
+.blog-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:14px; text-transform:uppercase; letter-spacing:.04em}
+
+.team-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+@media (max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+.team-card{text-align:center; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:24px 16px}
+.team-card .av{width:74px; height:74px; border-radius:50%; margin:0 auto 14px; background:var(--panel-2); border:1px solid var(--border-strong); overflow:hidden}
+.team-card .av img{width:100%; height:100%; object-fit:cover; display:block}
+.team-card b{display:block; font-size:14px}
+.team-card span{font-size:12px; color:var(--text-muted)}
+
+.badge-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+.badge{font-size:11px; border:1px solid var(--border); padding:6px 12px; border-radius:20px; color:var(--text-muted)}
+
+</style>
+<title>Verificare VIN — VIN Test Auto</title>
+<meta name="description" content="Decodează seria VIN și obține specificațiile tehnice complete ale mașinii.">
+
+</head>
+<body data-theme="dark">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-text"><span class="brand-title">VIN <b>AUTO</b></span><small>DECODARE VIN AUTO</small></span>
+    </a>
+    <nav class="nav-main">
+      <a href="index.html">Acasă</a>
+      <a href="verificare-vin.html">Verificare VIN</a>
+      <a href="servicii.html">Servicii</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="despre-noi.html">Despre noi</a>
+      <a href="cont.html" class="nav-account">Cont</a>
+    </nav>
+    <div class="head-actions">
+      <div class="theme-toggle header-theme-toggle">
+        <button data-theme="dark" class="active">DARK</button>
+        <button data-theme="light">LIGHT</button>
+      </div>
+      <div class="sound-toggle">
+        <svg class="sound-icon icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V15H8L13 19V5L8 9H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 8.5C17.5 9.5 18 10.7 18 12C18 13.3 17.5 14.5 16.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sound-label-text">Sunet motor</span>
+        <div class="switch on" data-sound-switch></div>
+        <span data-sound-label>ON</span>
+      </div>
+      <button class="burger" aria-label="Deschide meniul">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav">
+  <div class="close-x">✕</div>
+  <a href="index.html">Acasă</a>
+  <a href="verificare-vin.html">Verificare VIN</a>
+  <a href="servicii.html">Servicii</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+  <a href="despre-noi.html">Despre noi</a>
+  <a href="cont.html">Cont</a>
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-top:20px; padding-top:6px;">
+    <div class="theme-toggle">
+      <button data-theme="dark" class="active">DARK</button>
+      <button data-theme="light">LIGHT</button>
+    </div>
+    <div class="sound-toggle">
+      <span class="sound-label-text">Sunet</span>
+      <div class="switch on" data-sound-switch></div>
+      <span data-sound-label>ON</span>
+    </div>
+  </div>
+</div>
+
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Acasă</a> / Verificare VIN</div>
+    <span class="eyebrow">Decodare VIN</span>
+    <h1>Verificare VIN</h1>
+    <p>Introdu seria de șasiu și primești specificațiile tehnice complete: motor, transmisie, caroserie, dotări și producător.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <form class="vin-form" data-vin-form style="max-width:640px;">
+      <input type="text" maxlength="17" placeholder="ex: WBA8E9109KJ5N1234" required>
+      <button class="btn btn-solid" type="submit"><svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Verifică acum</button>
+    </form>
+    <div class="badge-row">
+      <span class="badge">17 caractere</span>
+      <span class="badge">Fără litere I, O, Q</span>
+      <span class="badge">Găsești seria pe talon sau parbriz</span>
+    </div>
+    <div style="position:relative;" data-car-scene><span class="smoke-layer" style="left:30%; top:100%;"></span><span class="smoke-layer" style="left:70%; top:100%;"></span></div>
+    
+<div class="report-panel" data-report-panel>
+  <div class="report-loading" data-report-loading>
+    <div class="spinner"></div>
+    <p>Se interoghează API-ul de decodare VIN…</p>
+  </div>
+  <div class="report-error" data-report-error>
+    <h4>NU S-A PUTUT GENERA RAPORTUL</h4>
+    <p data-report-error-msg>—</p>
+  </div>
+  <div class="report-success" data-report-success>
+    <h4>SPECIFICAȚII PENTRU VIN: <span data-report-vin>—</span></h4>
+    <div class="report-grid">
+      <div class="report-row"><span>Marcă</span><b data-f="make">—</b></div>
+      <div class="report-row"><span>Model</span><b data-f="model">—</b></div>
+      <div class="report-row"><span>Combustibil</span><b data-f="fuel">—</b></div>
+      <div class="report-row"><span>Transmisie</span><b data-f="transmission">—</b></div>
+      <div class="report-row"><span>Putere motor</span><b data-f="enginePower">—</b></div>
+      <div class="report-row"><span>Caroserie</span><b data-f="bodyStyle">—</b></div>
+      <div class="report-row"><span>Tracțiune</span><b data-f="drivetrain">—</b></div>
+      <div class="report-row"><span>Culoare</span><b data-f="color">—</b></div>
+      <div class="report-row"><span>Producător</span><b data-f="manufacturer">—</b></div>
+      <div class="report-row"><span>Data înmatriculării</span><b data-f="registrationDate">—</b></div>
+      <div class="report-row"><span>Număr de înmatriculare</span><b data-f="plateNumber">—</b></div>
+    </div>
+    <div class="report-features">
+      <span class="report-features-label">Caracteristici</span>
+      <div class="badge-row" data-report-features></div>
+    </div>
+    <div class="report-listings" data-report-listings-wrap>
+      <span class="report-features-label">Vehicule similare din baza de date</span>
+      <div class="listings-loading" data-listings-loading>
+        <div class="spinner"></div>
+        <p>Se caută vehicule similare…</p>
+      </div>
+      <div class="listings-grid" data-report-listings></div>
+      <p class="listings-empty" data-listings-empty>Nu am găsit vehicule similare momentan.</p>
+    </div>
+    <div class="report-unavailable">
+      <h5>Nu sunt încă incluse în acest raport:</h5>
+      <div class="badge-row">
+        <span class="badge badge-muted" title="Nu e oferit de furnizorul nostru de date">Istoric daune</span>
+        <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Kilometraj real</span>
+        <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Verificare furt / răpiri</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Inclus în raport</span>
+      <h2>Ce primești</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M6 2H14L19 7V22H6V2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12H15M9 16H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Specificații tehnice</h3><p>Marcă, model, combustibil, transmisie, caroserie și tracțiune.</p></div>
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 15C4 9 7.6 5 12 5C16.4 5 20 9 20 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 15L16 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Motor & putere</h3><p>Puterea motorului și unitatea de măsură, direct din datele producătorului.</p></div>
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M11 3H4V10L14 20L21 13L11 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="7" r="1.3" fill="currentColor"/></svg></div><h3>Dotări & opțiuni</h3><p>Lista completă de sisteme de siguranță, asistență și confort ale mașinii.</p></div>
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 21V10L9 13V10L15 13V10L21 13V21H3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Producător & origine</h3><p>Numele producătorului, regiunea și țara de fabricație.</p></div>
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 9.5H20" stroke="currentColor" stroke-width="2"/><path d="M8 3V6.5M16 3V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Data înmatriculării</h3><p>Data primei înmatriculări a vehiculului, acolo unde e disponibilă.</p></div>
+      <div class="card"><div class="ic"><svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12.5L11 15.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Export raport</h3><p>Descarcă sau trimite pe email specificațiile generate.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:14px;">
+          <span class="brand-text"><span class="brand-title">VIN <b>AUTO</b></span></span>
+        </a>
+        <p style="color:var(--text-muted); font-size:13px; max-width:280px; margin-top:14px;">
+          Decodare VIN cu specificații tehnice complete, direct din baza de date a producătorului. Cunoaște-ți mașina înainte să cumperi.
+        </p>
+        <div class="badge-row">
+          <span class="badge">Date oficiale producător</span>
+          <span class="badge">Plată securizată</span>
+        </div>
+        <div style="margin-top:16px; font-size:11.5px; color:var(--text-muted); line-height:1.7;">
+          <b style="color:var(--text); display:block;">DIGITAL DOCUMENT S.R.L.</b>
+          CUI: 48997296 · Reg. Com.: J08/3030/2023<br>
+          Brașov, România<br>
+          <a href="mailto:digitaldocumentt@gmail.com" style="color:var(--text-muted);">digitaldocumentt@gmail.com</a><br>
+          Program: 08:00 – 22:00
+        </div>
+      </div>
+      <div>
+        <h5>Servicii</h5>
+        <ul>
+          <li><a href="verificare-vin.html">Decodare VIN</a></li>
+          <li><a href="servicii.html">Specificații tehnice</a></li>
+          <li><a href="servicii.html">Dotări & opțiuni</a></li>
+          <li><a href="servicii.html">Producător & origine</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Companie</h5>
+        <ul>
+          <li><a href="despre-noi.html">Despre noi</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin/index.html">Panou admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Termeni și condiții</a></li>
+          <li><a href="#">Politica de confidențialitate</a></li>
+          <li><a href="#">Politica cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DIGITAL DOCUMENT S.R.L. Toate drepturile rezervate.</span>
+      <span>Făcut pentru șoferi care nu cumpără cu ochii închiși.</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* ============================================================
+   VIN TEST AUTO — shared behaviour
+   - theme (dark/light) persisted for the session
+   - engine sound toggle + synthesized V8 rev via WebAudio
+   - exhaust smoke particle burst (3s) on VIN submit
+   - mobile nav drawer
+   ============================================================ */
+(function(){
+  "use strict";
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  var THEME_KEY = "vta_theme";
+  function applyTheme(t){
+    document.body.setAttribute("data-theme", t);
+    document.querySelectorAll(".theme-toggle button").forEach(function(b){
+      b.classList.toggle("active", b.dataset.theme === t);
+    });
+    try{ sessionStorage.setItem(THEME_KEY, t); }catch(e){}
+  }
+  function initTheme(){
+    var saved = "dark";
+    try{ saved = sessionStorage.getItem(THEME_KEY) || "dark"; }catch(e){}
+    applyTheme(saved);
+    document.querySelectorAll(".theme-toggle button").forEach(function(b){
+      b.addEventListener("click", function(){ applyTheme(b.dataset.theme); });
+    });
+  }
+
+  /* ---------- Sound toggle (engine ON/OFF, persisted) ---------- */
+  var SOUND_KEY = "vta_sound";
+  function soundEnabled(){
+    try{ return sessionStorage.getItem(SOUND_KEY) !== "off"; }catch(e){ return true; }
+  }
+  function setSound(on){
+    try{ sessionStorage.setItem(SOUND_KEY, on ? "on" : "off"); }catch(e){}
+    document.querySelectorAll(".switch[data-sound-switch]").forEach(function(s){
+      s.classList.toggle("on", on);
+    });
+    document.querySelectorAll("[data-sound-label]").forEach(function(l){
+      l.textContent = on ? "ON" : "OFF";
+    });
+  }
+  function initSoundToggle(){
+    setSound(soundEnabled());
+    document.querySelectorAll(".switch[data-sound-switch]").forEach(function(s){
+      s.addEventListener("click", function(){ setSound(!soundEnabled()); });
+    });
+  }
+
+  /* ---------- WebAudio: synthesized V8 rev ---------- */
+  var actx = null;
+  function ctx(){
+    if(!actx){ var C = window.AudioContext || window.webkitAudioContext; if(C) actx = new C(); }
+    if(actx && actx.state === "suspended") actx.resume();
+    return actx;
+  }
+
+  function playEngineRev(){
+    if(!soundEnabled()) return;
+    var ac = ctx();
+    if(!ac) return;
+    var now = ac.currentTime;
+    var master = ac.createGain();
+    master.gain.value = 0.0001;
+    master.connect(ac.destination);
+    master.gain.exponentialRampToValueAtTime(0.6, now + 0.1);
+
+    // Deep, muffled V8 rumble: low fundamental + sub-bass layer, heavy
+    // lowpass filtering throughout (kept "stuffed" even at the rev peak).
+    var osc1 = ac.createOscillator(); osc1.type = "sawtooth";
+    var osc2 = ac.createOscillator(); osc2.type = "square";
+    var sub  = ac.createOscillator(); sub.type = "sine";
+    osc2.detune.value = -1100;
+
+    var filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = 320;
+    filter.Q.value = 1.4;
+
+    var subGain = ac.createGain(); subGain.gain.value = 0.65;
+
+    osc1.connect(filter); osc2.connect(filter);
+    filter.connect(master);
+    sub.connect(subGain); subGain.connect(master);
+
+    var base = 42; // deep idle fundamental — noticeably lower/duller than a bright rev
+
+    function rumbleCurve(o, mult){
+      o.frequency.setValueAtTime(base*mult, now);
+      o.frequency.linearRampToValueAtTime(base*mult*1.9, now + 0.4);
+      o.frequency.linearRampToValueAtTime(base*mult*1.5, now + 0.7);
+      o.frequency.linearRampToValueAtTime(base*mult*2.1, now + 1.15);
+      o.frequency.exponentialRampToValueAtTime(base*mult*1.1, now + 2.8);
+    }
+    rumbleCurve(osc1, 1);
+    rumbleCurve(osc2, 1.004);
+    sub.frequency.setValueAtTime(base*0.5, now);
+    sub.frequency.linearRampToValueAtTime(base*0.5*1.7, now + 0.4);
+    sub.frequency.linearRampToValueAtTime(base*0.5*1.3, now + 0.7);
+    sub.frequency.exponentialRampToValueAtTime(base*0.5*1.05, now + 2.8);
+
+    // Filter stays low throughout — this is what keeps the tone "grav
+    // înfundat" (deep and muffled) instead of opening into a bright snarl.
+    filter.frequency.setValueAtTime(300, now);
+    filter.frequency.linearRampToValueAtTime(650, now + 0.4);
+    filter.frequency.linearRampToValueAtTime(450, now + 0.9);
+    filter.frequency.exponentialRampToValueAtTime(200, now + 2.8);
+
+    master.gain.setValueAtTime(0.6, now + 0.9);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+
+    // Muffled exhaust thumps (lowpassed noise bursts, not a bright crackle)
+    var noiseBuf = ac.createBuffer(1, ac.sampleRate*0.28, ac.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for(var i=0;i<data.length;i++){ data[i] = (Math.random()*2-1) * Math.pow(1 - i/data.length, 2.2); }
+    [0.3, 0.55, 0.85, 1.25, 1.85, 2.4].forEach(function(t){
+      var src = ac.createBufferSource(); src.buffer = noiseBuf;
+      var g = ac.createGain(); g.gain.value = 0.14;
+      var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 480;
+      src.connect(lp); lp.connect(g); g.connect(ac.destination);
+      src.start(now + t);
+    });
+
+    osc1.start(now); osc2.start(now); sub.start(now);
+    osc1.stop(now + 3.05); osc2.stop(now + 3.05); sub.stop(now + 3.05);
+  }
+
+  /* ---------- Precise car-photo FX positioning ----------
+     Taillight/exhaust coordinates below are measured directly on the
+     source photo (as fractions of its own width/height), then mapped
+     through the real object-fit:cover geometry of the currently visible
+     image. This keeps the glow/smoke pinned to the actual taillights at
+     any window size, instead of drifting like fixed CSS percentages would. */
+  var FX_BOXES = {
+    tlLeft:  {x:0.496, y:0.568, w:0.1287, h:0.040},
+    tlRight: {x:0.8067, y:0.588, w:0.092, h:0.024},
+    smLeft:  {x:0.505, y:0.715},
+    smRight: {x:0.712, y:0.715}
+  };
+
+  function coverRect(img, containerW, containerH){
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    if(!iw || !ih || !containerW || !containerH) return null;
+    var containerRatio = containerW/containerH, imageRatio = iw/ih;
+    var renderW, renderH, offsetX, offsetY;
+    if(imageRatio > containerRatio){
+      renderH = containerH;
+      renderW = containerH * imageRatio;
+      offsetY = 0;
+      offsetX = (containerW - renderW) / 2;
+    } else {
+      renderW = containerW;
+      renderH = containerW / imageRatio;
+      offsetX = 0;
+      offsetY = (containerH - renderH) / 2;
+    }
+    return { renderW: renderW, renderH: renderH, offsetX: offsetX, offsetY: offsetY };
+  }
+
+  function positionCarFX(){
+    var scene = document.querySelector(".hero-photo[data-car-scene]");
+    if(!scene) return;
+    var imgs = scene.querySelectorAll(".scene-photo");
+    var img = null;
+    imgs.forEach(function(im){ if(getComputedStyle(im).display !== "none") img = im; });
+    if(!img || !img.naturalWidth) return;
+    var r = coverRect(img, scene.clientWidth, scene.clientHeight);
+    if(!r) return;
+
+    function place(el, box){
+      if(!el) return;
+      el.style.left = (r.offsetX + box.x * r.renderW) + "px";
+      el.style.top = (r.offsetY + box.y * r.renderH) + "px";
+      if(box.w){
+        el.style.width = (box.w * r.renderW) + "px";
+        el.style.height = (box.h * r.renderH) + "px";
+      }
+    }
+    place(scene.querySelector(".tl-left"), FX_BOXES.tlLeft);
+    place(scene.querySelector(".tl-right"), FX_BOXES.tlRight);
+    place(scene.querySelector(".sm-left"), FX_BOXES.smLeft);
+    place(scene.querySelector(".sm-right"), FX_BOXES.smRight);
+  }
+
+  /* ---------- Taillight flash (3s, synced with engine + smoke) ---------- */
+  function flashTaillights(container){
+    if(!container) return;
+    var lights = container.querySelectorAll(".taillight-glow");
+    lights.forEach(function(l){
+      l.classList.add("lit");
+      setTimeout(function(){ l.classList.remove("lit"); }, 3000);
+    });
+  }
+
+  /* ---------- Exhaust smoke burst ---------- */
+  function spawnSmoke(container){
+    if(!container) return;
+    var pipes = container.querySelectorAll(".smoke-layer");
+    pipes.forEach(function(layer){
+      var originX = parseFloat(layer.dataset.originX || "50");
+      var duration = 3000;
+      var startTime = performance.now();
+      var colors = ["rgba(235,235,235,.9)","rgba(180,182,178,.85)","rgba(90,92,88,.8)","rgba(40,42,40,.75)"];
+      var puffs = [];
+      var count = 26;
+      for(var i=0;i<count;i++){
+        (function(idx){
+          setTimeout(function(){
+            var p = document.createElement("div");
+            p.className = "smoke-puff";
+            var size = 14 + Math.random()*30;
+            p.style.width = size+"px"; p.style.height = size+"px";
+            p.style.left = (originX + (Math.random()*16-8)) + "%";
+            p.style.background = colors[Math.floor(Math.random()*colors.length)];
+            layer.appendChild(p);
+            var dx = (Math.random()*70-35);
+            var dy = -(60 + Math.random()*90);
+            var rot = Math.random()*160-80;
+            var life = 1100 + Math.random()*900;
+            var kf = p.animate([
+              { transform:"translate(0,0) scale(.4) rotate(0deg)", opacity:0 },
+              { transform:"translate("+(dx*0.3)+"px,"+(dy*0.4)+"px) scale(1) rotate("+(rot*0.4)+"deg)", opacity:.85, offset:.25 },
+              { transform:"translate("+dx+"px,"+dy+"px) scale(2.1) rotate("+rot+"deg)", opacity:0 }
+            ], { duration: life, easing:"cubic-bezier(.2,.6,.3,1)" });
+            kf.onfinish = function(){ p.remove(); };
+          }, (idx/count) * duration * 0.75);
+        })(i);
+      }
+    });
+  }
+
+  /* ---------- VIN form ---------- */
+  function initVinForms(){
+    document.querySelectorAll("[data-vin-form]").forEach(function(form){
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var scene = document.querySelector("[data-car-scene]");
+        var btn = form.querySelector("button");
+        var input = form.querySelector("input");
+        var vin = input.value.trim().toUpperCase();
+        if(!vin){ input.focus(); return; }
+        positionCarFX();
+        playEngineRev();
+        if(scene) spawnSmoke(scene);
+        if(scene) flashTaillights(scene);
+        if(btn){
+          var old = btn.textContent;
+          btn.textContent = "Se verifică…";
+          btn.disabled = true;
+          fetchVinReport(vin).then(function(){
+            btn.textContent = old;
+            btn.disabled = false;
+          });
+        } else {
+          fetchVinReport(vin);
+        }
+      });
+    });
+  }
+
+  /* ---------- VIN decode API (prin functia server VIN_DECODE_ENDPOINT) ----------
+     Apelul NU mai merge direct catre CarAPI din browser: CarAPI nu trimite
+     header-ul Access-Control-Allow-Origin, deci fetch() direct de aici e
+     blocat de CORS. In plus, cheia API nu mai e vizibila in codul paginii -
+     ea traieste doar in netlify/functions/vin-decode.js, pe server. */
+  var VIN_DECODE_ENDPOINT = "/.netlify/functions/vin-decode";
+
+  function isValidVinFormat(vin){
+    return /^[A-HJ-NPR-Z0-9]{17}$/i.test(vin);
+  }
+
+  function fetchVinReport(vin){
+    var panel = document.querySelector("[data-report-panel]");
+    if(!panel) return Promise.resolve();
+    var vinOut = panel.querySelector("[data-report-vin]");
+    if(vinOut) vinOut.textContent = vin;
+    panel.classList.add("show");
+    panel.classList.remove("is-error", "is-success");
+    panel.classList.add("is-loading");
+    panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+
+    if(!isValidVinFormat(vin)){
+      showReportError(panel, "VIN invalid: trebuie să aibă exact 17 caractere alfanumerice (fără literele I, O, Q).");
+      return Promise.resolve();
+    }
+
+    return fetch(VIN_DECODE_ENDPOINT + "?vin=" + encodeURIComponent(vin))
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){
+          return { ok: res.ok, status: res.status, body: body };
+        });
+      })
+      .then(function(result){
+        if(!result.ok){
+          var msg = (result.body && result.body.error) ? result.body.error : ("Eroare " + result.status + " la interogarea API-ului.");
+          showReportError(panel, msg);
+          return;
+        }
+        showReportSuccess(panel, result.body);
+      })
+      .catch(function(){
+        showReportError(panel, "Nu s-a putut contacta API-ul de decodare VIN. Verifică conexiunea la internet.");
+      });
+  }
+
+  function showReportError(panel, message){
+    panel.classList.remove("is-loading", "is-success");
+    panel.classList.add("is-error");
+    var msgEl = panel.querySelector("[data-report-error-msg]");
+    if(msgEl) msgEl.textContent = message;
+  }
+
+  var KNOWN_ACRONYMS = ["ABS","ESP","AVM","LED","GPS","USB","AC","SUV","MPV"];
+  function prettifyEnum(str){
+    if(!str) return str;
+    var words = String(str).toLowerCase().split(/_+/).filter(Boolean);
+    return words.map(function(w){
+      var upper = w.toUpperCase();
+      if(KNOWN_ACRONYMS.indexOf(upper) !== -1) return upper;
+      if(/^\d+$/.test(w)) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(" ");
+  }
+
+  function formatDate(iso){
+    if(!iso) return null;
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    var dd = String(d.getUTCDate()).padStart(2, "0");
+    var mm = String(d.getUTCMonth()+1).padStart(2, "0");
+    return dd + "." + mm + "." + d.getUTCFullYear();
+  }
+
+  /* ---------- Exact enum translations (from the confirmed endpoint docs) ---------- */
+  var BODY_STYLE_RO = {
+    HATCHBACK:"Hatchback", CABRIOLET:"Cabrio", COMBI:"Break (Combi)", COUPE:"Coupé",
+    MPV:"Monovolum (MPV)", PICK_UP:"Pick-up", SEDAN:"Sedan", SUV:"SUV", VAN:"Van",
+    MOTORCYCLE:"Motocicletă", TRUCK:"Camion", BUS:"Autobuz", OTHER:"Altul"
+  };
+  var DRIVETRAIN_RO = {
+    FRONT_WHEEL_DRIVE:"Față (FWD)", REAR_WHEEL_DRIVE:"Spate (RWD)", ALL_WHEEL_DRIVE:"Integrală (AWD)", OTHER:"Altul"
+  };
+  var COLOR_RO = {
+    BEIGE:"Bej", WHITE:"Alb", BLACK:"Negru", RED:"Roșu", PURPLE:"Mov", BROWN:"Maro",
+    BLUE:"Albastru", ORANGE:"Portocaliu", PINK:"Roz", SILVER:"Argintiu", GRAY:"Gri",
+    BURGUNDY:"Vișiniu", GREEN:"Verde", YELLOW:"Galben", OTHER:"Altă culoare"
+  };
+  var FUEL_RO = { petrol:"Benzină", diesel:"Motorină", electric:"Electric", hybrid:"Hibrid" };
+  var TRANSMISSION_RO = { manual:"Manuală", automatic:"Automată" };
+
+  function translate(value, map){
+    if(!value) return value;
+    var hit = map[String(value).toUpperCase()] || map[value];
+    return hit || prettifyEnum(value);
+  }
+
+  function showReportSuccess(panel, data){
+    panel.classList.remove("is-loading", "is-error");
+    panel.classList.add("is-success");
+    var spec = data.specifications || {};
+    var mfr = data.manufacturer || {};
+
+    function set(field, value){
+      var el = panel.querySelector('[data-f="'+field+'"]');
+      if(el) el.textContent = (value === null || value === undefined || value === "") ? "—" : value;
+    }
+    set("make", spec.make);
+    set("model", spec.model);
+    set("fuel", translate(spec.fuel, FUEL_RO));
+    set("transmission", translate(spec.transmission, TRANSMISSION_RO));
+    set("enginePower", spec.enginePower ? (spec.enginePower + " " + (spec.enginePowerUnit || "kW")) : null);
+    set("bodyStyle", translate(spec.bodyStyle, BODY_STYLE_RO));
+    set("drivetrain", translate(spec.drivetrain, DRIVETRAIN_RO));
+    set("color", translate(spec.color, COLOR_RO));
+    set("manufacturer", mfr.name ? (mfr.name + (mfr.country ? " · " + mfr.country : "")) : null);
+    set("registrationDate", formatDate(spec.registrationDate));
+    var plate = data.plateNumber;
+    set("plateNumber", (plate && plate.plateNumber) ? (plate.plateNumber + (plate.country ? " (" + plate.country + ")" : "")) : null);
+
+    var featWrap = panel.querySelector("[data-report-features]");
+    if(featWrap){
+      featWrap.innerHTML = "";
+      var features = Array.isArray(data.features) ? data.features : [];
+      if(features.length === 0){
+        featWrap.innerHTML = '<span class="badge badge-muted">Nicio caracteristică raportată</span>';
+      } else {
+        features.forEach(function(f){
+          var span = document.createElement("span");
+          span.className = "badge";
+          span.textContent = prettifyEnum((f && f.name) ? f.name : String(f));
+          featWrap.appendChild(span);
+        });
+      }
+    }
+
+    if(spec.make){
+      var year = null;
+      if(spec.registrationDate){
+        var yMatch = String(spec.registrationDate).match(/^(\d{4})/);
+        if(yMatch) year = yMatch[1];
+      }
+      fetchSimilarListings(panel, spec.make, spec.model, year);
+    }
+  }
+
+  /* ---------- Similar vehicles (CarAPI.dev /v1/listing) ----------
+     Real response shape (confirmed from the docs):
+     { listings: [ { vin, specifications: {make,model,fuel,transmission,
+       registrationDate}, availability: {imagesCount,plateNumbersCount,
+       historyItemsCount} } ], pagination: {...} }
+     There is NO price/mileage/location/url field — this endpoint returns
+     other vehicles matching the make/model, not classified ads. */
+  var LISTING_ENDPOINT = "/.netlify/functions/vehicle-listing";
+
+  function fetchSimilarListings(panel, make, model, year){
+    var wrap = panel.querySelector("[data-report-listings-wrap]");
+    if(!wrap) return;
+    wrap.classList.remove("is-empty", "has-listings");
+    wrap.classList.add("is-loading");
+
+    var params = new URLSearchParams();
+    params.set("make", make);
+    if(model) params.set("model", model);
+    if(year) params.set("year", year);
+    params.set("limit", "6");
+    params.set("offset", "0");
+
+    fetch(LISTING_ENDPOINT + "?" + params.toString())
+      .then(function(res){ return res.ok ? res.json() : Promise.reject(res.status); })
+      .then(function(body){
+        var items = Array.isArray(body.listings) ? body.listings : [];
+        renderListings(wrap, items);
+      })
+      .catch(function(){
+        wrap.classList.remove("is-loading");
+        wrap.classList.add("is-empty");
+      });
+  }
+
+  function renderListings(wrap, items){
+    wrap.classList.remove("is-loading");
+    var grid = wrap.querySelector("[data-report-listings]");
+    if(!grid) return;
+    grid.innerHTML = "";
+
+    if(!items || items.length === 0){
+      wrap.classList.add("is-empty");
+      return;
+    }
+    wrap.classList.add("has-listings");
+
+    items.slice(0, 6).forEach(function(item){
+      var spec = item.specifications || {};
+      var avail = item.availability || {};
+      var title = [spec.make, spec.model].filter(Boolean).join(" ") || "Vehicul";
+      var metaBits = [];
+      if(spec.fuel) metaBits.push(prettifyEnum(spec.fuel));
+      if(spec.transmission) metaBits.push(prettifyEnum(spec.transmission));
+      if(spec.registrationDate) metaBits.push(formatDate(spec.registrationDate));
+
+      var card = document.createElement("div");
+      card.className = "listing-card";
+      var html = '<span class="lc-title">' + title + "</span>";
+      if(metaBits.length) html += '<span class="lc-meta">' + metaBits.join(" · ") + "</span>";
+      if(item.vin) html += '<span class="lc-vin">' + item.vin + "</span>";
+      html += '<span class="lc-avail">' +
+        (avail.imagesCount || 0) + " poze · " +
+        (avail.plateNumbersCount || 0) + " plăcuțe · " +
+        (avail.historyItemsCount || 0) + " istoric</span>";
+      if(item.vin){
+        html += '<button type="button" class="lc-link">Verifică acest VIN →</button>';
+      }
+      card.innerHTML = html;
+
+      if(item.vin){
+        var btn = card.querySelector(".lc-link");
+        btn.addEventListener("click", function(){
+          var form = document.querySelector("[data-vin-form]");
+          var input = form ? form.querySelector("input") : null;
+          if(input) input.value = item.vin;
+          fetchVinReport(item.vin);
+        });
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- Mobile nav ---------- */
+  function initMobileNav(){
+    var burger = document.querySelector(".burger");
+    var drawer = document.querySelector(".mobile-nav");
+    if(!burger || !drawer) return;
+    burger.addEventListener("click", function(){ drawer.classList.add("open"); });
+    drawer.querySelectorAll("a, .close-x").forEach(function(el){
+      el.addEventListener("click", function(){ drawer.classList.remove("open"); });
+    });
+  }
+
+  /* ---------- Nav active state ---------- */
+  function markActive(){
+    var path = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-main a, .mobile-nav a").forEach(function(a){
+      var href = a.getAttribute("href");
+      if(href === path) a.classList.add("active");
+    });
+  }
+
+  /* ---------- Standalone engine test button (hero) ---------- */
+  function initEngineTestButtons(){
+    document.querySelectorAll("[data-test-engine]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        positionCarFX();
+        playEngineRev();
+        var scene = document.querySelector("[data-car-scene]");
+        if(scene) spawnSmoke(scene);
+        if(scene) flashTaillights(scene);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    initTheme();
+    initSoundToggle();
+    initVinForms();
+    initMobileNav();
+    markActive();
+    initEngineTestButtons();
+    positionCarFX();
+    window.addEventListener("resize", positionCarFX);
+    document.querySelectorAll(".scene-photo").forEach(function(im){
+      if(im.complete) positionCarFX();
+      else im.addEventListener("load", positionCarFX);
+    });
+  });
+})();
+
+</script>
+
+</body>
+</html>
