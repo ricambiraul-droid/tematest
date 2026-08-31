@@ -32,4 +32,25 @@ exports.handler = async function (event) {
     return {
       statusCode: 400,
       headers: { "Content-Type": "application/json" },
-      body:
+      body: JSON.stringify({ error: "VIN invalid: trebuie sa aiba exact 17 caractere alfanumerice (fara literele I, O, Q)." })
+    };
+  }
+
+  try {
+    const url = CARAPI_BASE + encodeURIComponent(vin) + "?token=" + encodeURIComponent(CARAPI_TOKEN);
+    const res = await fetch(url);
+    const text = await res.text();
+
+    return {
+      statusCode: res.status,
+      headers: { "Content-Type": "application/json" },
+      body: text
+    };
+  } catch (err) {
+    return {
+      statusCode: 502,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Nu am putut contacta CarAPI din functia server.", detail: String(err && err.message || err) })
+    };
+  }
+};
