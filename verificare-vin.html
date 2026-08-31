@@ -571,7 +571,7 @@ button{font-family:inherit}
 
 </style>
 <title>Verificare VIN — VIN Test Auto</title>
-<meta name="description" content="Decodează seria VIN și obține specificațiile tehnice complete ale mașinii.">
+<meta name="description" content="Decodează seria VIN și obții specificațiile tehnice complete ale mașinii.">
 
 </head>
 <body data-theme="dark">
@@ -712,12 +712,16 @@ button{font-family:inherit}
       <div class="listings-grid" data-report-listings></div>
       <p class="listings-empty" data-listings-empty>Nu am găsit vehicule similare momentan.</p>
     </div>
-    <div class="report-unavailable">
-      <h5>Nu sunt încă incluse în acest raport:</h5>
-      <div class="badge-row">
+    <div class="report-unavailable" data-report-extra>
+      <h5>Verificări suplimentare</h5>
+      <div class="report-grid">
+        <div class="report-row" data-row-stolen><span>Verificare furt</span><b data-extra="stolen">Se verifică…</b></div>
+        <div class="report-row" data-row-mileage><span>Ultimul kilometraj înregistrat</span><b data-extra="mileage">Se verifică…</b></div>
+        <div class="report-row" data-row-valuation><span>Evaluare estimativă (piață RO)</span><b data-extra="valuation">Se verifică…</b></div>
+      </div>
+      <div class="badge-row" style="margin-top:12px;">
         <span class="badge badge-muted" title="Nu e oferit de furnizorul nostru de date">Istoric daune</span>
-        <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Kilometraj real</span>
-        <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Verificare furt / răpiri</span>
+        <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Schimbări de proprietate</span>
       </div>
     </div>
   </div>
@@ -1211,7 +1215,11 @@ button{font-family:inherit}
         if(yMatch) year = yMatch[1];
       }
       fetchSimilarListings(panel, spec.make, spec.model, year);
+      fetchVehicleValuation(panel, spec.make, spec.model, year);
     }
+
+    fetchStolenCheck(panel, vin);
+    fetchMileageHistory(panel, vin);
   }
 
   /* ---------- Similar vehicles (CarAPI.dev /v1/listing) ----------
@@ -1294,6 +1302,78 @@ button{font-family:inherit}
       }
       grid.appendChild(card);
     });
+  }
+
+  /* ---------- Verificari suplimentare: stolen-check, mileage-history, vehicle-valuation ----------
+     La fel ca la vin-decode/vehicle-listing: apelurile trec prin functiile
+     server (netlify/fns), niciodata direct catre CarAPI din browser. */
+  var STOLEN_CHECK_ENDPOINT = "/.netlify/functions/stolen-check";
+  var MILEAGE_HISTORY_ENDPOINT = "/.netlify/functions/mileage-history";
+  var VEHICLE_VALUATION_ENDPOINT = "/.netlify/functions/vehicle-valuation";
+
+  function fetchStolenCheck(panel, vin){
+    var el = panel.querySelector('[data-extra="stolen"]');
+    var row = panel.querySelector('[data-row-stolen]');
+    if(!el) return;
+    fetch(STOLEN_CHECK_ENDPOINT + "?vin=" + encodeURIComponent(vin))
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){ return { ok: res.ok, body: body }; });
+      })
+      .then(function(result){
+        if(!result.ok){ el.textContent = "Indisponibil momentan"; return; }
+        var stolen = result.body.stolen;
+        if(stolen === true){
+          el.textContent = "Semnalat ca furat";
+          if(row) row.classList.add("warn");
+        } else if(stolen === false){
+          el.textContent = "Nicio semnalare de furt";
+          if(row) row.classList.add("ok");
+        } else {
+          el.textContent = "Rezultat necunoscut";
+        }
+      })
+      .catch(function(){ el.textContent = "Indisponibil momentan"; });
+  }
+
+  function fetchMileageHistory(panel, vin){
+    var el = panel.querySelector('[data-extra="mileage"]');
+    if(!el) return;
+    fetch(MILEAGE_HISTORY_ENDPOINT + "?vin=" + encodeURIComponent(vin))
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){ return { ok: res.ok, body: body }; });
+      })
+      .then(function(result){
+        if(!result.ok){ el.textContent = "Indisponibil momentan"; return; }
+        var records = Array.isArray(result.body.mileageHistory) ? result.body.mileageHistory : [];
+        if(records.length === 0){ el.textContent = "Nicio înregistrare găsită"; return; }
+        var last = records[0];
+        var km = (typeof last.mileage === "number") ? last.mileage.toLocaleString("ro-RO") : last.mileage;
+        el.textContent = km + " km" + (last.createdAt ? " (" + formatDate(last.createdAt) + ")" : "");
+      })
+      .catch(function(){ el.textContent = "Indisponibil momentan"; });
+  }
+
+  function fetchVehicleValuation(panel, make, model, year){
+    var el = panel.querySelector('[data-extra="valuation"]');
+    if(!el) return;
+    if(!make || !model || !year){ el.textContent = "Date insuficiente pentru evaluare"; return; }
+    var params = new URLSearchParams();
+    params.set("make", make);
+    params.set("model", model);
+    params.set("year", year);
+    params.set("country", "RO");
+    fetch(VEHICLE_VALUATION_ENDPOINT + "?" + params.toString())
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){ return { ok: res.ok, body: body }; });
+      })
+      .then(function(result){
+        if(!result.ok){ el.textContent = "Indisponibil momentan"; return; }
+        var price = result.body.valuationPrice;
+        var currency = result.body.currency || "EUR";
+        if(price === undefined || price === null){ el.textContent = "Indisponibil momentan"; return; }
+        el.textContent = Number(price).toLocaleString("ro-RO") + " " + currency;
+      })
+      .catch(function(){ el.textContent = "Indisponibil momentan"; });
   }
 
   /* ---------- Mobile nav ---------- */
