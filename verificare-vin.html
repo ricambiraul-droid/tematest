@@ -419,6 +419,15 @@ button{font-family:inherit}
 .report-listings{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
 .listings-loading{display:none; align-items:center; gap:10px; color:var(--text-muted); font-size:13px; margin-top:8px}
 .report-listings.is-loading .listings-loading{display:flex}
+
+.report-photos{margin-top:18px; padding-top:16px; border-top:1px solid var(--border)}
+.photos-loading{display:none; align-items:center; gap:10px; color:var(--text-muted); font-size:13px; margin-top:8px}
+.report-photos.is-loading .photos-loading{display:flex}
+.photo-gallery{display:none; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; margin-top:10px}
+.report-photos.has-photos .photo-gallery{display:grid}
+.photo-gallery img{width:100%; height:90px; object-fit:cover; border-radius:8px; border:1px solid var(--border)}
+.photos-empty{display:none; margin-top:8px; color:var(--text-muted); font-size:12.5px}
+.report-photos.is-empty .photos-empty{display:block}
 .listings-grid{display:none; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:8px}
 .report-listings.has-listings .listings-grid{display:grid}
 @media (max-width:780px){.listings-grid{grid-template-columns:repeat(2,1fr)}}
@@ -723,6 +732,15 @@ button{font-family:inherit}
         <span class="badge badge-muted" title="Nu e oferit de furnizorul nostru de date">Istoric daune</span>
         <span class="badge badge-muted" title="Disponibil la furnizor — integrare în curs">Schimbări de proprietate</span>
       </div>
+    </div>
+    <div class="report-photos" data-report-photos>
+      <span class="report-features-label">Poze vehicul</span>
+      <div class="photos-loading" data-photos-loading>
+        <div class="spinner"></div>
+        <p>Se caută poze…</p>
+      </div>
+      <div class="photo-gallery" data-photo-gallery></div>
+      <p class="photos-empty" data-photos-empty>Nicio poză disponibilă pentru acest VIN.</p>
     </div>
   </div>
 </div>
@@ -1220,6 +1238,7 @@ button{font-family:inherit}
 
     fetchStolenCheck(panel, vin);
     fetchMileageHistory(panel, vin);
+    fetchVehiclePhotos(panel, vin);
   }
 
   /* ---------- Similar vehicles (CarAPI.dev /v1/listing) ----------
@@ -1374,6 +1393,51 @@ button{font-family:inherit}
         el.textContent = Number(price).toLocaleString("ro-RO") + " " + currency;
       })
       .catch(function(){ el.textContent = "Indisponibil momentan"; });
+  }
+
+  /* ---------- Vehicle photos (CarAPI.dev /v1/photos, via proxy server-side) ----------
+     vehicle-photos.js rescrie linkurile primite de la CarAPI ca sa nu expuna
+     cheia API in browser (vezi comentariul din acel fisier). Aici doar
+     afisam pozele primite, ca niste linkuri normale <img src="...">. */
+  var VEHICLE_PHOTOS_ENDPOINT = "/.netlify/functions/vehicle-photos";
+
+  function fetchVehiclePhotos(panel, vin){
+    var wrap = panel.querySelector("[data-report-photos]");
+    if(!wrap) return;
+    wrap.classList.remove("is-empty", "has-photos");
+    wrap.classList.add("is-loading");
+
+    fetch(VEHICLE_PHOTOS_ENDPOINT + "?vin=" + encodeURIComponent(vin))
+      .then(function(res){ return res.ok ? res.json() : Promise.reject(res.status); })
+      .then(function(body){
+        var photos = Array.isArray(body.photos) ? body.photos : [];
+        renderVehiclePhotos(wrap, photos);
+      })
+      .catch(function(){
+        wrap.classList.remove("is-loading");
+        wrap.classList.add("is-empty");
+      });
+  }
+
+  function renderVehiclePhotos(wrap, photos){
+    wrap.classList.remove("is-loading");
+    var gallery = wrap.querySelector("[data-photo-gallery]");
+    if(!gallery) return;
+    gallery.innerHTML = "";
+
+    if(!photos || photos.length === 0){
+      wrap.classList.add("is-empty");
+      return;
+    }
+    wrap.classList.add("has-photos");
+
+    photos.slice(0, 8).forEach(function(url){
+      var img = document.createElement("img");
+      img.src = url;
+      img.loading = "lazy";
+      img.alt = "Poză vehicul";
+      gallery.appendChild(img);
+    });
   }
 
   /* ---------- Mobile nav ---------- */
