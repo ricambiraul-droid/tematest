@@ -445,6 +445,13 @@ button{font-family:inherit}
 .report-unavailable h5{font-size:11.5px; color:var(--text-muted); font-weight:700; margin-bottom:10px}
 .badge-muted{opacity:.55}
 
+.recalls-list{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+.recall-item{border:1px solid var(--border); border-radius:10px; padding:12px 14px}
+.recall-item .recall-top{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+.recall-item .recall-component{font-size:12.5px; font-weight:700; color:var(--text)}
+.recall-item .recall-date{font-size:11px; color:var(--text-muted); white-space:nowrap}
+.recall-item .recall-summary{font-size:12.5px; color:var(--text-muted); line-height:1.5}
+
 /* ---------------- Report: success banner + paid-report upsell ---------------- */
 .report-success-banner{
   display:flex; align-items:center; gap:10px; margin-bottom:16px;
@@ -727,7 +734,9 @@ button{font-family:inherit}
         <div class="report-row" data-row-stolen><span>Verificare furt</span><b data-extra="stolen">Se verifică…</b></div>
         <div class="report-row" data-row-mileage><span>Ultimul kilometraj înregistrat</span><b data-extra="mileage">Se verifică…</b></div>
         <div class="report-row" data-row-valuation><span>Evaluare estimativă (piață RO)</span><b data-extra="valuation">Se verifică…</b></div>
+        <div class="report-row" data-row-recalls><span>Rechemări service (recalls)</span><b data-extra="recalls">Se verifică…</b></div>
       </div>
+      <div class="recalls-list" data-recalls-list></div>
       <span class="report-features-label" style="display:block; margin-top:16px;">Ce date primești în acest raport</span>
       <div class="badge-row" style="margin-top:10px;">
         <span class="badge">Decodare VIN completă</span>
@@ -1229,6 +1238,7 @@ button{font-family:inherit}
         if(yMatch) year = yMatch[1];
       }
       fetchVehicleValuation(panel, spec.make, spec.model, year);
+      fetchRecalls(panel, spec.make, spec.model, year);
     }
 
     fetchStolenCheck(panel, vin);
@@ -1386,6 +1396,48 @@ button{font-family:inherit}
         var currency = result.body.currency || "EUR";
         if(price === undefined || price === null){ el.textContent = "Indisponibil momentan"; return; }
         el.textContent = Number(price).toLocaleString("ro-RO") + " " + currency;
+      })
+      .catch(function(){ el.textContent = "Indisponibil momentan"; });
+  }
+
+  /* ---------- Recalls / rechemări service (CarAPI.dev /v1/recalls) ---------- */
+  var RECALLS_ENDPOINT = "/.netlify/functions/recalls";
+
+  function fetchRecalls(panel, make, model, year){
+    var el = panel.querySelector('[data-extra="recalls"]');
+    var list = panel.querySelector('[data-recalls-list]');
+    if(list) list.innerHTML = "";
+    if(!el) return;
+    if(!make || !model || !year){ el.textContent = "Date insuficiente"; return; }
+
+    var params = new URLSearchParams();
+    params.set("make", make);
+    params.set("model", model);
+    params.set("modelYear", year);
+
+    fetch(RECALLS_ENDPOINT + "?" + params.toString())
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(body){ return { ok: res.ok, body: body }; });
+      })
+      .then(function(result){
+        if(!result.ok){ el.textContent = "Indisponibil momentan"; return; }
+        var recalls = Array.isArray(result.body.recalls) ? result.body.recalls : [];
+        if(recalls.length === 0){ el.textContent = "Nicio rechemare găsită"; return; }
+        el.textContent = recalls.length + (recalls.length === 1 ? " rechemare găsită" : " rechemări găsite");
+        if(!list) return;
+        recalls.slice(0, 5).forEach(function(r){
+          var item = document.createElement("div");
+          item.className = "recall-item";
+          var component = r.component || "Componentă nespecificată";
+          var date = r.reportReceivedDate || "";
+          var summary = r.summary || "";
+          if(summary.length > 220) summary = summary.slice(0, 220) + "…";
+          item.innerHTML =
+            '<div class="recall-top"><span class="recall-component">' + component + '</span>' +
+            (date ? '<span class="recall-date">' + date + '</span>' : '') + '</div>' +
+            (summary ? '<p class="recall-summary">' + summary + '</p>' : '');
+          list.appendChild(item);
+        });
       })
       .catch(function(){ el.textContent = "Indisponibil momentan"; });
   }
