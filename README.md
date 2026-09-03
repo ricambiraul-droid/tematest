@@ -1,30 +1,32 @@
-# RaulTV v15.1 — Render / Smart TV / TiviOne
+# RaulTV v15.2 - Render / Smart TV / TiviOne
 
-Versiune pregatita pentru deploy pe Render si instalare Stremio de pe Smart TV.
+Versiune optimizata pentru Xtream Codes si liste mari.
 
-## Manifest public
-Dupa deploy foloseste: `https://raultv.onrender.com/manifest.json`
-Nu folosi `127.0.0.1` pe Smart TV.
+## Ce este nou
+- valideaza contul Xtream inainte de import (auth/status)
+- cere mai intai `get_live_categories`
+- importa doar categoriile detectate Romania / Italia
+- cere `get_live_streams&category_id=...` pe categorii, nu lista globala uriasa
+- combina sursele si elimina duplicatele dupa numele normalizat
+- acelasi canal poate avea Server 1 / 2 / 3; TiviOne are prioritate
+- EPG scurt optional prin `get_short_epg` cand deschizi pagina canalului
+- cache pentru catalog si EPG
+- credentialele raman Environment Variables, nu in GitHub
 
-## TiviOne / Xtream
-In Render -> Environment adauga:
+## Render > Environment
+Seteaza doar dupa ce furnizorul iti da legitim datele abonamentului:
 - `TIVIONE_XTREAM_SERVER`
 - `TIVIONE_XTREAM_USERNAME`
 - `TIVIONE_XTREAM_PASSWORD`
 
-Sau pentru M3U:
-- `TIVIONE_M3U_URL`
+Alternativ poti seta `TIVIONE_M3U_URL`.
 
-Credentialele nu se pun in GitHub. `.env` este exclus prin `.gitignore`.
+Optional: `TIVIONE_COUNTRIES=ro,it`.
 
-## Functii
-- sursele publice RaulTV existente
-- TiviOne Xtream + M3U
-- import automat categorii/canale
-- Romania / Italia separat
-- marcaj TiviOne
-- acelasi canal: Server 1 / Server 2 / Server 3
-- cache + fallback
-- PORT Render automat
+## Deploy
+1. Inlocuieste fisierele din repo cu continutul acestei arhive.
+2. Render -> Manual Deploy -> Deploy latest commit.
+3. Verifica `/manifest.json`.
+4. In Stremio foloseste URL-ul HTTPS public de pe Render, nu 127.0.0.1 pe Smart TV.
 
-Foloseste numai conturi si playlisturi pentru care ai autorizatie.
+Nota: URL-ul direct Xtream de redare contine credentialele conform protocolului Xtream. Nu publica loguri sau capturi care contin URL-urile de stream.
