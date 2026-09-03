@@ -1,32 +1,34 @@
-# RaulTV v15.2 - Render / Smart TV / TiviOne
+# RaulTV v15.3 - TiviOne / Render / Smart TV
 
-Versiune optimizata pentru Xtream Codes si liste mari.
+TiviOne este integrat prin protocolul Xtream Codes si, optional, prin M3U.
 
-## Ce este nou
-- valideaza contul Xtream inainte de import (auth/status)
-- cere mai intai `get_live_categories`
-- importa doar categoriile detectate Romania / Italia
-- cere `get_live_streams&category_id=...` pe categorii, nu lista globala uriasa
-- combina sursele si elimina duplicatele dupa numele normalizat
-- acelasi canal poate avea Server 1 / 2 / 3; TiviOne are prioritate
-- EPG scurt optional prin `get_short_epg` cand deschizi pagina canalului
-- cache pentru catalog si EPG
-- credentialele raman Environment Variables, nu in GitHub
+## IMPORTANT - credentialele NU sunt incluse in ZIP
+Captura cu abonamentul contine date private. Nu le-am scris in cod, `.env.example`, README sau GitHub.
 
-## Render > Environment
-Seteaza doar dupa ce furnizorul iti da legitim datele abonamentului:
-- `TIVIONE_XTREAM_SERVER`
-- `TIVIONE_XTREAM_USERNAME`
-- `TIVIONE_XTREAM_PASSWORD`
+In **Render > Environment** creezi:
+- `TIVIONE_XTREAM_SERVER` = serverul primit de la TiviOne
+- `TIVIONE_XTREAM_USERNAME` = username-ul primit
+- `TIVIONE_XTREAM_PASSWORD` = parola primita
+- `TIVIONE_COUNTRIES` = `ro,it`
 
-Alternativ poti seta `TIVIONE_M3U_URL`.
+Alternativ, daca vrei M3U, setezi `TIVIONE_M3U_URL` cu URL-ul personal.
 
-Optional: `TIVIONE_COUNTRIES=ro,it`.
+## Ce face v15.3
+- verifica autentificarea Xtream (`player_api.php`)
+- importa `get_live_categories`
+- importa `get_live_streams` numai pentru RO/IT
+- foloseste TiviOne ca sursa prioritara
+- combina cu sursele publice RaulTV
+- acelasi canal: Server 1 / Server 2 / Server 3
+- EPG scurt prin `get_short_epg`
+- cache pentru a evita apelurile inutile
+- nu testeaza/redă simultan zeci de streamuri
 
 ## Deploy
-1. Inlocuieste fisierele din repo cu continutul acestei arhive.
-2. Render -> Manual Deploy -> Deploy latest commit.
-3. Verifica `/manifest.json`.
-4. In Stremio foloseste URL-ul HTTPS public de pe Render, nu 127.0.0.1 pe Smart TV.
+1. Urca fisierele in repository-ul RaulTV.
+2. Render -> Environment -> introdu cele 4 variabile de mai sus.
+3. Render -> Manual Deploy -> Deploy latest commit.
+4. Verifica `https://raultv.onrender.com/manifest.json`. Trebuie sa vezi versiunea `15.3.0`.
+5. Instaleaza acel manifest in Stremio.
 
-Nota: URL-ul direct Xtream de redare contine credentialele conform protocolului Xtream. Nu publica loguri sau capturi care contin URL-urile de stream.
+Nu publica `.env`, URL-uri M3U personale sau URL-uri Xtream de redare.

@@ -11,8 +11,8 @@ const TIMEOUT = Number(process.env.FETCH_TIMEOUT || 12000);
 const XTREAM_COUNTRIES = (process.env.TIVIONE_COUNTRIES || "ro,it").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
 
 const manifest = {
-  id:"ro.raultv.live", version:"15.2.0", name:"RaulTV România + Italia",
-  description:"RaulTV v15.2 • Render/Smart TV • Xtream/M3U • import selectiv RO/IT • multi-server • EPG scurt",
+  id:"ro.raultv.live", version:"15.3.0", name:"RaulTV România + Italia",
+  description:"RaulTV v15.3 • TiviOne Xtream/M3U • Render/Smart TV • RO/IT • multi-server • EPG",
   resources:["catalog","meta","stream"], types:["tv"], idPrefixes:["raultv:"],
   catalogs:[
     {type:"tv",id:"all",name:"RaulTV • Toate",extra:[{name:"search",isRequired:false}]},
@@ -61,10 +61,10 @@ function parseM3U(text,src){
  }
  return out;
 }
-async function fetchM3U(src){try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"RaulTV/15.2"}});return parseM3U(r.data,src)}catch(e){console.error(`[RaulTV] ${src.name}: ${e.message}`);return[]}}
+async function fetchM3U(src){try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"RaulTV/15.3"}});return parseM3U(r.data,src)}catch(e){console.error(`[RaulTV] ${src.name}: ${e.message}`);return[]}}
 function privateM3USources(){return [process.env.TIVIONE_M3U_URL,process.env.PRIVATE_M3U_URL].filter(Boolean).map((url,i)=>({name:i===0?"TiviOne M3U":"Private M3U",url,priority:100-i,provider:i===0?"TiviOne":"Private"}))}
 function xtreamConfig(){return{base:(process.env.TIVIONE_XTREAM_SERVER||process.env.XTREAM_SERVER||"").replace(/\/+$/,"") ,username:process.env.TIVIONE_XTREAM_USERNAME||process.env.XTREAM_USERNAME||"",password:process.env.TIVIONE_XTREAM_PASSWORD||process.env.XTREAM_PASSWORD||""}}
-async function apiGet(api,params){return (await axios.get(api,{params,timeout:TIMEOUT,headers:{"User-Agent":"RaulTV/15.2"}})).data}
+async function apiGet(api,params){return (await axios.get(api,{params,timeout:TIMEOUT,headers:{"User-Agent":"RaulTV/15.3"}})).data}
 async function fetchXtream(){
  const {base,username,password}=xtreamConfig(); if(!base||!username||!password)return{rows:[],status:null};
  const api=`${base}/player_api.php`,auth={username,password};
