@@ -1,42 +1,30 @@
-# RaulTV v15 — Public + TiviOne/Xtream/M3U
+# RaulTV v15.1 — Render / Smart TV / TiviOne
 
-Versiunea v15 extinde v14.1 cu surse private configurabile.
+Versiune pregatita pentru deploy pe Render si instalare Stremio de pe Smart TV.
 
-## Ce include
-- sursele publice RaulTV existente;
-- TiviOne prin Xtream Codes: server + username + password;
-- TiviOne prin URL M3U;
-- import automat al categoriilor si canalelor Xtream;
-- cataloage separate Romania / Italia;
-- marcaj TiviOne in lista de servere;
-- acelasi canal este grupat si afisat ca Server 1 / Server 2 / Server 3...;
-- cache si fallback la ultimul catalog valid.
+## Manifest public
+Dupa deploy foloseste: `https://raultv.onrender.com/manifest.json`
+Nu folosi `127.0.0.1` pe Smart TV.
 
-## Securitate
-NU scrie userul/parola in addon.js si NU le urca in GitHub.
-`.gitignore` exclude `.env` si fisierele private. Pe Render introdu credentialele la Environment Variables.
+## TiviOne / Xtream
+In Render -> Environment adauga:
+- `TIVIONE_XTREAM_SERVER`
+- `TIVIONE_XTREAM_USERNAME`
+- `TIVIONE_XTREAM_PASSWORD`
 
-Variabile acceptate:
-- TIVIONE_XTREAM_SERVER
-- TIVIONE_XTREAM_USERNAME
-- TIVIONE_XTREAM_PASSWORD
-- TIVIONE_M3U_URL
-- PRIVATE_M3U_URL (optional)
+Sau pentru M3U:
+- `TIVIONE_M3U_URL`
 
-Poti folosi Xtream sau M3U; nu este obligatoriu sa le completezi pe ambele.
+Credentialele nu se pun in GitHub. `.env` este exclus prin `.gitignore`.
 
-## Render
-Dashboard -> serviciul RaulTV -> Environment -> Add Environment Variable.
-Salvezi cele 3 valori Xtream sau TIVIONE_M3U_URL si faci redeploy.
+## Functii
+- sursele publice RaulTV existente
+- TiviOne Xtream + M3U
+- import automat categorii/canale
+- Romania / Italia separat
+- marcaj TiviOne
+- acelasi canal: Server 1 / Server 2 / Server 3
+- cache + fallback
+- PORT Render automat
 
-## Local
-Seteaza variabilele de mediu in terminal, apoi:
-
-npm install
-npm start
-
-Manifest local:
-http://127.0.0.1:7000/manifest.json
-
-## Observatie
-Foloseste numai playlisturi/conturi pe care esti autorizat sa le accesezi. URL-ul final Xtream necesar redarii este transmis playerului Stremio; credentialele nu sunt stocate in repository-ul GitHub.
+Foloseste numai conturi si playlisturi pentru care ai autorizatie.

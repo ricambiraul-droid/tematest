@@ -9,8 +9,8 @@ const CACHE_MS = Number(process.env.CACHE_MS || 10*60*1000);
 const TIMEOUT = Number(process.env.FETCH_TIMEOUT || 10000);
 
 const manifest = {
-  id:"ro.raultv.tv.v15", version:"15.0.0", name:"RaulTV",
-  description:"RaulTV v15 • surse publice + surse private Xtream/M3U • România/Italia • multi-server",
+  id:"ro.raultv.live", version:"15.1.0", name:"RaulTV România + Italia",
+  description:"RaulTV v15.1 • Render/Smart TV • surse publice + TiviOne Xtream/M3U • România/Italia • multi-server",
   resources:["catalog","meta","stream"], types:["tv"], idPrefixes:["raultv:"],
   catalogs:[
     {type:"tv",id:"all",name:"RaulTV • Toate",extra:[{name:"search",isRequired:false}]},
@@ -69,7 +69,7 @@ function parseM3U(text,src){
  return out;
 }
 async function fetchM3U(src){
- try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"Mozilla/5.0 RaulTV/15"}});return parseM3U(r.data,src)}
+ try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"Mozilla/5.0 RaulTV/15.1"}});return parseM3U(r.data,src)}
  catch(e){console.error(`[RaulTV] ${src.name}: ${e.message}`);return[]}
 }
 function privateM3USources(){
