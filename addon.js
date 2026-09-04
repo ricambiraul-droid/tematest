@@ -5,14 +5,14 @@ const PUBLIC_SOURCES = [
   {name:"HMLendea RO", url:"https://raw.githubusercontent.com/hmlendea/iptv-playlist/master/ro.m3u", priority:20, provider:"Public", country:"ro"},
   {name:"IPTV-org RO", url:"https://iptv-org.github.io/iptv/countries/ro.m3u", priority:10, provider:"Public", country:"ro"}
 ];
-const CACHE_MS = Number(process.env.CACHE_MS || 10*60*1000);
-const EPG_CACHE_MS = Number(process.env.EPG_CACHE_MS || 5*60*1000);
+const CACHE_MS = Number(process.env.CACHE_MS || 30*60*1000);
+const EPG_CACHE_MS = Number(process.env.EPG_CACHE_MS || 15*60*1000);
 const TIMEOUT = Number(process.env.FETCH_TIMEOUT || 12000);
 const XTREAM_COUNTRIES = (process.env.TIVIONE_COUNTRIES || "ro,it").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
 
 const manifest = {
-  id:"ro.raultv.live", version:"15.3.0", name:"RaulTV România + Italia",
-  description:"RaulTV v15.3 • TiviOne Xtream/M3U • Render/Smart TV • RO/IT • multi-server • EPG",
+  id:"ro.raultv.live", version:"15.4.0", name:"RaulTV România + Italia",
+  description:"RaulTV v15.4 • TiviOne SAFE single-connection • Xtream catalog/EPG • stream doar la cerere • RO/IT",
   resources:["catalog","meta","stream"], types:["tv"], idPrefixes:["raultv:"],
   catalogs:[
     {type:"tv",id:"all",name:"RaulTV • Toate",extra:[{name:"search",isRequired:false}]},
@@ -61,10 +61,10 @@ function parseM3U(text,src){
  }
  return out;
 }
-async function fetchM3U(src){try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"RaulTV/15.3"}});return parseM3U(r.data,src)}catch(e){console.error(`[RaulTV] ${src.name}: ${e.message}`);return[]}}
+async function fetchM3U(src){try{const r=await axios.get(src.url,{timeout:TIMEOUT,responseType:"text",maxRedirects:5,headers:{"User-Agent":"RaulTV/15.4"}});return parseM3U(r.data,src)}catch(e){console.error(`[RaulTV] ${src.name}: ${e.message}`);return[]}}
 function privateM3USources(){return [process.env.TIVIONE_M3U_URL,process.env.PRIVATE_M3U_URL].filter(Boolean).map((url,i)=>({name:i===0?"TiviOne M3U":"Private M3U",url,priority:100-i,provider:i===0?"TiviOne":"Private"}))}
 function xtreamConfig(){return{base:(process.env.TIVIONE_XTREAM_SERVER||process.env.XTREAM_SERVER||"").replace(/\/+$/,"") ,username:process.env.TIVIONE_XTREAM_USERNAME||process.env.XTREAM_USERNAME||"",password:process.env.TIVIONE_XTREAM_PASSWORD||process.env.XTREAM_PASSWORD||""}}
-async function apiGet(api,params){return (await axios.get(api,{params,timeout:TIMEOUT,headers:{"User-Agent":"RaulTV/15.3"}})).data}
+async function apiGet(api,params){return (await axios.get(api,{params,timeout:TIMEOUT,headers:{"User-Agent":"RaulTV/15.4"}})).data}
 async function fetchXtream(){
  const {base,username,password}=xtreamConfig(); if(!base||!username||!password)return{rows:[],status:null};
  const api=`${base}/player_api.php`,auth={username,password};
@@ -76,11 +76,17 @@ async function fetchXtream(){
   const categories=await apiGet(api,{...auth,action:"get_live_categories"});
   const selected=(Array.isArray(categories)?categories:[]).map(x=>({id:String(x.category_id),name:x.category_name||"",country:wantedCountry("",x.category_name||"")})).filter(x=>x.country);
   console.log(`[RaulTV] Xtream: ${selected.length} categorii RO/IT selectate din ${(Array.isArray(categories)?categories:[]).length}`);
+  // SAFE single-connection mode: interogam categoriile SECVENȚIAL.
+  // Nu facem HEAD/GET/probe pe URL-urile video și nu pornim niciun stream în fundal.
   const chunks=[];
-  for(let i=0;i<selected.length;i+=4){
-   const batch=selected.slice(i,i+4);
-   const results=await Promise.all(batch.map(async c=>{try{return{c,data:await apiGet(api,{...auth,action:"get_live_streams",category_id:c.id})}}catch(e){console.error(`[RaulTV] Xtream categoria ${c.id}: ${e.message}`);return{c,data:[]}}}));
-   chunks.push(...results);
+  for(const c of selected){
+   try{
+    const data=await apiGet(api,{...auth,action:"get_live_streams",category_id:c.id});
+    chunks.push({c,data});
+   }catch(e){
+    console.error(`[RaulTV] Xtream categoria ${c.id}: ${e.message}`);
+    chunks.push({c,data:[]});
+   }
   }
   const rows=[];
   for(const {c,data} of chunks)for(const x of (Array.isArray(data)?data:[])){
