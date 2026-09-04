@@ -1,6 +1,6 @@
 {
-  "name": "raultv-stremio-tv-v15-1-render",
-  "version": "15.2.0",
+  "name": "raultv-stremio-tv-v15-6",
+  "version": "15.6.0",
   "private": true,
   "main": "server.js",
   "engines": {

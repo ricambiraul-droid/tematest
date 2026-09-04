@@ -1,28 +1,28 @@
-# RaulTV v15.4 – TiviOne SAFE / Stremio / Render
+# RaulTV v15.6 FULL TiviOne
 
-Versiune optimizată pentru abonamente IPTV cu limită de conexiuni simultane.
-
-## Mod SAFE
-- Xtream API este folosit numai pentru autentificare, categorii, listă de canale și EPG.
-- Categoriile Xtream sunt cerute secvențial, nu în paralel.
-- RaulTV NU face probe HEAD/GET pe streamurile video.
-- RaulTV NU pornește canale în fundal.
-- URL-ul video este returnat către Stremio numai când utilizatorul deschide canalul.
-- Catalogul este ținut în cache 30 minute; EPG 15 minute.
-- Recomandat: lasă TIVIONE_M3U_URL gol și folosește numai Xtream.
+Stremio addon cu 3 zone separate:
+- 📺 Live TV (RaulTV public + TiviOne RO/IT)
+- 🎬 TiviOne Filme / VOD
+- 📺 TiviOne Seriale
 
 ## Render Environment
-Setează în Render, nu în GitHub:
-- TIVIONE_XTREAM_SERVER
-- TIVIONE_XTREAM_USERNAME
-- TIVIONE_XTREAM_PASSWORD
-- TIVIONE_COUNTRIES=ro,it
+Setează numai în Render, NU în GitHub:
+- `TIVIONE_XTREAM_SERVER`
+- `TIVIONE_XTREAM_USERNAME`
+- `TIVIONE_XTREAM_PASSWORD`
+- `TIVIONE_COUNTRIES=ro,it`
 
-Nu publica parola sau URL-ul M3U personal în repository.
+## SAFE single-playback
+Catalogul citește doar metadate Xtream. Nu face probe HEAD/GET pe video și nu pornește streamuri în fundal. URL-ul video este furnizat către Stremio doar când utilizatorul pornește un canal, film sau episod.
 
-## Stremio
-După deploy, manifestul este:
-https://raultv.onrender.com/manifest.json
+## Cataloage Stremio
+- RaulTV • Toate
+- RaulTV • România
+- RaulTV • Italia
+- TiviOne • Filme
+- TiviOne • Seriale
 
-## Notă
-Modul SAFE reduce cererile și evită redarea/probele paralele, dar nu poate modifica limita de conexiuni stabilită de furnizor. Evită redarea simultană pe mai multe dispozitive.
+Filmele și serialele au paginare prin `skip` (100 elemente/pagină) și căutare.
+
+Manifest: `/manifest.json`
+Diagnostic: `/tivione-status`
